@@ -62,13 +62,13 @@
   "method_dubai": {"ar": "دبي", "en": "Dubai"},
   "method_kuwait": {"ar": "الكويت", "en": "Kuwait"},
   "method_qatar": {"ar": "قطر", "en": "Qatar"},
-  "method_egyptian": {"ar": "المصري", "en": "Egyptian"}
+  "method_egyptian": {"ar": "المصري", "en": "Egyptian"},
   "prayer_dhuhr": {"ar": "الظهر", "en": "Dhuhr"},
   "prayer_asr": {"ar": "العصر", "en": "Asr"},
   "prayer_maghrib": {"ar": "المغرب", "en": "Maghrib"},
   "prayer_isha": {"ar": "العشاء", "en": "Isha"},
   "prayer_time_arrived": {"ar": "حان وقت الصلاة", "en": "Prayer time has arrived"},
-  "prayer_city_selected": {"ar": "مدينة المغرب", "en": "Moroccan city selected"}
+  "prayer_city_selected": {"ar": "مدينة المغرب", "en": "Moroccan city selected"},
   "paletteBlue": {"ar": "أزرق", "en": "Blue"},
   "tvClockFallback": {"ar": "التلفاز · ١٢ ساعة افتراضيًا", "en": "TV · 12 h fallback"},
   "aboutCheckingUpdates": {"ar": "جارٍ التحقق من التحديثات…", "en": "Checking for updates…"},
