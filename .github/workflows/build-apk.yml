@@ -27,7 +27,7 @@ jobs:
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
-      - name: Find gradlew and build Debug APK
+      - name: Find gradlew and build Debug APKs
         run: |
           if [ -f "./gradlew" ]; then
             BUILD_DIR="."
@@ -41,16 +41,38 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: Upload APK artifact
+      - name: Rename APKs clearly for TV and Phone
+        run: |
+          mkdir -p release-apks
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="dev"
+          fi
+          TV_APK="$(find . -path '*/outputs/apk/debug/*.apk' -name 'app-debug.apk' | head -n 1)"
+          PHONE_APK="$(find . -path '*/outputs/apk/debug/*.apk' -name 'companion-debug.apk' | head -n 1)"
+          if [ -n "$TV_APK" ]; then
+            cp "$TV_APK" "release-apks/Morocco-Prayer-Times-TV-${VERSION}.apk"
+          fi
+          if [ -n "$PHONE_APK" ]; then
+            cp "$PHONE_APK" "release-apks/Morocco-Prayer-Times-Phone-${VERSION}.apk"
+          fi
+          ls -lh release-apks/
+
+      - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: morocco-prayer-tv-apk
-          path: "**/*.apk"
+          name: morocco-prayer-apks
+          path: "release-apks/*.apk"
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: "**/*.apk"
+          files: "release-apks/*.apk"
+          body: |
+            ### التحميل / Downloads
+            - 📺 **للتلفاز (Android TV / Box):** `Morocco-Prayer-Times-TV-${{ github.ref_name }}.apk`
+            - 📱 **للهاتف (Android Phone):** `Morocco-Prayer-Times-Phone-${{ github.ref_name }}.apk`
           generate_release_notes: true
           make_latest: "true"
