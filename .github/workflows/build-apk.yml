@@ -1,0 +1,43 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Find gradlew and build Debug APK
+        run: |
+          if [ -f "./gradlew" ]; then
+            BUILD_DIR="."
+          elif [ -f "./platforms/android-tv/gradlew" ]; then
+            BUILD_DIR="./platforms/android-tv"
+          else
+            echo "gradlew not found" && find . -maxdepth 3 -name "gradlew" && exit 1
+          fi
+          echo "Building in: $BUILD_DIR"
+          cd "$BUILD_DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: morocco-prayer-tv-apk
+          path: "**/*.apk"
