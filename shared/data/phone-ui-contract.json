@@ -1,0 +1,1090 @@
+{
+  "version": 20,
+  "defaultCity": "cairo",
+  "defaultFajrVoice": "chebae_fajr",
+  "storage": [
+    {
+      "id": "prayer.method",
+      "default": "EGYPTIAN"
+    },
+    {
+      "id": "prayer.asr",
+      "default": "shafi"
+    },
+    {
+      "id": "prayer.zone",
+      "default": "system"
+    },
+    {
+      "id": "prayer.hijri",
+      "default": "0",
+      "storageId": "prayer.hijri-offset"
+    },
+    {
+      "id": "reminders.enabled",
+      "default": "false"
+    },
+    {
+      "id": "reminders.before",
+      "default": "0",
+      "since": 14
+    },
+    {
+      "id": "reminders.spoken",
+      "default": "false",
+      "since": 14
+    },
+    {
+      "id": "reminders.adhan",
+      "default": "true",
+      "since": 14
+    },
+    {
+      "id": "reminders.pause-media",
+      "default": "false",
+      "since": 13
+    },
+    {
+      "id": "reminders.announce",
+      "default": "false",
+      "since": 14
+    },
+    {
+      "id": "reminders.voice",
+      "default": "almalki"
+    },
+    {
+      "id": "reminders.volume",
+      "default": "70"
+    },
+    {
+      "id": "reminders.close",
+      "default": "0",
+      "since": 16
+    },
+    {
+      "id": "display.digits",
+      "default": "auto"
+    },
+    {
+      "id": "display.clock",
+      "default": "12"
+    },
+    {
+      "id": "display.size",
+      "default": "100"
+    },
+    {
+      "id": "appearance.countdown",
+      "default": "mihrab",
+      "since": 17
+    },
+    {
+      "id": "appearance.position",
+      "default": "auto",
+      "since": 17
+    },
+    {
+      "id": "appearance.prayers",
+      "default": "all",
+      "since": 17
+    },
+    {
+      "id": "appearance.mode",
+      "default": "dark",
+      "since": 20
+    },
+    {
+      "id": "appearance.presets",
+      "default": "mihrab",
+      "since": 12,
+      "storageId": "appearance.preset"
+    },
+    {
+      "id": "appearance.theme",
+      "default": "mihrab"
+    },
+    {
+      "id": "appearance.background",
+      "default": "miqat_signature",
+      "choiceAliases": {
+        "solid": "plain"
+      }
+    },
+    {
+      "id": "appearance.mihrab-opacity",
+      "default": "85",
+      "since": 17
+    },
+    {
+      "id": "appearance.lighting",
+      "default": "35",
+      "since": 15
+    },
+    {
+      "id": "appearance.cycle",
+      "default": "0",
+      "since": 15
+    },
+    {
+      "id": "appearance.sky-motion",
+      "default": "true",
+      "since": 19
+    },
+    {
+      "id": "appearance.prayer-glow",
+      "default": "true",
+      "since": 19
+    },
+    {
+      "id": "appearance.reduce-motion",
+      "default": "false",
+      "storageId": "display.reduce-motion"
+    },
+    {
+      "id": "about.auto-updates",
+      "default": "false",
+      "since": 10
+    },
+    {
+      "id": "offsets.fajr",
+      "default": "0",
+      "storageId": "call.fajr.offset"
+    },
+    {
+      "id": "offsets.sunrise",
+      "default": "0",
+      "storageId": "prayer.sunrise-offset"
+    },
+    {
+      "id": "offsets.dhuhr",
+      "default": "0",
+      "storageId": "call.dhuhr.offset"
+    },
+    {
+      "id": "offsets.asr",
+      "default": "0",
+      "storageId": "call.asr.offset"
+    },
+    {
+      "id": "offsets.maghrib",
+      "default": "0",
+      "storageId": "call.maghrib.offset"
+    },
+    {
+      "id": "offsets.isha",
+      "default": "0",
+      "storageId": "call.isha.offset"
+    },
+    {
+      "id": "prayer.adhan-fajr",
+      "default": "true",
+      "since": 14
+    },
+    {
+      "id": "prayer.adhan-dhuhr",
+      "default": "true",
+      "since": 14
+    },
+    {
+      "id": "prayer.adhan-asr",
+      "default": "true",
+      "since": 14
+    },
+    {
+      "id": "prayer.adhan-maghrib",
+      "default": "true",
+      "since": 14
+    },
+    {
+      "id": "prayer.adhan-isha",
+      "default": "true",
+      "since": 14
+    }
+  ],
+  "layout": {
+    "sections": {
+      "calculation": [
+        {
+          "id": "prayer.location",
+          "component": "list",
+          "choices": "definition",
+          "native": true
+        },
+        {
+          "id": "prayer.method",
+          "component": "list",
+          "choices": "definition",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.asr",
+          "component": "segments",
+          "choices": [
+            "shafi",
+            "hanafi"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.zone",
+          "component": "list",
+          "choices": "definition",
+          "choiceSource": "timezones",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.hijri",
+          "component": "stepper",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.online",
+          "component": "button"
+        }
+      ],
+      "prayers": [
+        {
+          "id": "prayer.today",
+          "component": "button"
+        }
+      ],
+      "audio": [
+        {
+          "id": "reminders.enabled",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.voice",
+          "component": "list",
+          "choices": "definition",
+          "choiceSource": "voices",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.fajr-voice",
+          "component": "list",
+          "choices": "definition",
+          "native": true
+        },
+        {
+          "id": "reminders.volume",
+          "component": "stepper",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.adhan",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.per-prayer",
+          "component": "button"
+        },
+        {
+          "id": "reminders.before",
+          "component": "list",
+          "choices": [
+            "5",
+            "10",
+            "15",
+            "20",
+            "30",
+            "0"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.spoken",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.announce",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.offsets",
+          "component": "button"
+        },
+        {
+          "id": "reminders.pause-media",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "reminders.adhan-circle",
+          "component": "toggle",
+          "native": true
+        },
+        {
+          "id": "reminders.close",
+          "component": "segments",
+          "choices": [
+            "0",
+            "1",
+            "5",
+            "10"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "tests.open",
+          "component": "button"
+        },
+        {
+          "id": "tests.prayer",
+          "component": "list",
+          "choices": [
+            "0",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "native": true
+        },
+        {
+          "id": "tests.adhan-short",
+          "component": "button"
+        },
+        {
+          "id": "tests.adhan-full",
+          "component": "button"
+        },
+        {
+          "id": "tests.spoken",
+          "component": "button"
+        },
+        {
+          "id": "tests.announcement",
+          "component": "button"
+        },
+        {
+          "id": "tests.background",
+          "component": "button"
+        },
+        {
+          "id": "tests.cancel",
+          "component": "button"
+        }
+      ],
+      "radio": [
+        {
+          "id": "radio.station",
+          "component": "list",
+          "choices": "definition",
+          "native": true
+        },
+        {
+          "id": "radio.playback",
+          "component": "toggle",
+          "native": true
+        },
+        {
+          "id": "radio.play",
+          "component": "button"
+        },
+        {
+          "id": "radio.stop",
+          "component": "button"
+        },
+        {
+          "id": "radio.resume",
+          "component": "toggle",
+          "native": true
+        }
+      ],
+      "display": [
+        {
+          "id": "display.language",
+          "component": "segments",
+          "choices": [
+            "system",
+            "ar",
+            "en"
+          ],
+          "native": true
+        },
+        {
+          "id": "display.size",
+          "component": "stepper",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "display.clock",
+          "component": "segments",
+          "choices": [
+            "system",
+            "12",
+            "24"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "display.digits",
+          "component": "segments",
+          "choices": [
+            "auto",
+            "western",
+            "eastern"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.reduce-motion",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "display.open-clock",
+          "component": "button"
+        }
+      ],
+      "appearance": [
+        {
+          "id": "appearance.mode",
+          "component": "segments",
+          "choices": "definition",
+          "choiceLabels": {"dark": "phone_look_dark", "light": "phone_look_light", "system": "phone_look_system"},
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.presets",
+          "component": "carousel",
+          "screen": "appearance",
+          "choices": "definition",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.advanced",
+          "component": "disclosure",
+          "screen": "appearance"
+        },
+        {
+          "id": "appearance.theme",
+          "component": "carousel",
+          "screen": "customize",
+          "choices": "definition",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.background",
+          "component": "carousel",
+          "screen": "customize",
+          "choices": "definition",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.palette",
+          "component": "disclosure",
+          "screen": "customize"
+        },
+        {
+          "id": "appearance.cancel",
+          "component": "button",
+          "screen": "appearance"
+        },
+        {
+          "id": "appearance.apply",
+          "component": "button",
+          "screen": "appearance"
+        },
+        {
+          "id": "appearance.sky-motion",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.counterclockwise",
+          "component": "toggle",
+          "native": true
+        },
+        {
+          "id": "appearance.prayer-glow",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.countdown",
+          "choiceLabels": {"compact": "phone_countdown_card"},
+          "component": "segments",
+          "choices": [
+            "compact",
+            "hidden"
+          ],
+          "default": "compact"
+        },
+        {
+          "id": "appearance.prayers",
+          "component": "segments",
+          "choices": [
+            "all",
+            "current",
+            "next",
+            "both",
+            "none"
+          ],
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.home",
+          "component": "button"
+        },
+        {
+          "id": "appearance.reset",
+          "component": "button"
+        },
+        {
+          "id": "appearance.lighting",
+          "component": "stepper",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "appearance.cycle",
+          "component": "segments",
+          "choices": [
+            "0",
+            "15",
+            "30"
+          ],
+          "defaultSource": "storage"
+        }
+      ],
+      "files": [
+        {"id": "files.open", "component": "button"},
+        {"id": "files.import", "component": "button"},
+        {"id": "files.export", "component": "button"},
+        {"id": "files.share", "component": "button"},
+        {"id": "files.select-all", "component": "button"},
+        {"id": "files.clear", "component": "button"},
+        {"id": "files.category", "component": "button"},
+        {"id": "files.overwrite", "component": "button"}
+      ],
+      "support": [
+        {
+          "id": "device.health",
+          "component": "button"
+        }
+      ],
+      "about": [
+        {
+          "id": "device.about",
+          "component": "button"
+        },
+        {
+          "id": "about.check-updates",
+          "component": "button"
+        },
+        {
+          "id": "about.auto-updates",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "about.changelog",
+          "component": "button"
+        },
+        {
+          "id": "about.credits",
+          "component": "button"
+        }
+      ],
+      "fajr": [
+        {
+          "id": "offsets.fajr",
+          "component": "stepper",
+          "defaultSource": "storage"
+        }
+      ],
+      "offsets": [
+        {
+          "id": "offsets.sunrise",
+          "component": "stepper",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "offsets.reset",
+          "component": "button"
+        }
+      ],
+      "dhuhr": [
+        {
+          "id": "offsets.dhuhr",
+          "component": "stepper",
+          "defaultSource": "storage"
+        }
+      ],
+      "asr": [
+        {
+          "id": "offsets.asr",
+          "component": "stepper",
+          "defaultSource": "storage"
+        }
+      ],
+      "maghrib": [
+        {
+          "id": "offsets.maghrib",
+          "component": "stepper",
+          "defaultSource": "storage"
+        }
+      ],
+      "isha": [
+        {
+          "id": "offsets.isha",
+          "component": "stepper",
+          "defaultSource": "storage"
+        }
+      ],
+      "adhan-prayers": [
+        {
+          "id": "prayer.adhan-fajr",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.adhan-dhuhr",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.adhan-asr",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.adhan-maghrib",
+          "component": "toggle",
+          "defaultSource": "storage"
+        },
+        {
+          "id": "prayer.adhan-isha",
+          "component": "toggle",
+          "defaultSource": "storage"
+        }
+      ]
+    },
+    "gaps": [
+      {
+        "id": "radio.screen-off",
+        "state": "os-unsupported",
+        "reason": "Phone radio can continue after the user locks the handset. Miqat cannot switch off its panel."
+      },
+      {
+        "id": "device.inputs",
+        "state": "os-unsupported",
+        "reason": "The phone app has no integrated TV tuner or HDMI inputs."
+      },
+      {
+        "id": "device.startup-show-input",
+        "state": "os-unsupported",
+        "reason": "The phone app has no integrated TV tuner or HDMI inputs."
+      },
+      {
+        "id": "device.startup-input",
+        "state": "os-unsupported",
+        "reason": "The phone app has no integrated TV tuner or HDMI inputs."
+      },
+      {
+        "id": "device.exit-input",
+        "state": "os-unsupported",
+        "reason": "The phone app has no integrated TV tuner or HDMI inputs."
+      },
+      {
+        "id": "adhan.quiet-input",
+        "state": "os-unsupported",
+        "reason": "The phone app has no integrated TV tuner or HDMI inputs."
+      }
+    ],
+    "choiceGaps": [],
+    "platforms": {
+      "android-phone": {
+        "excluded": [
+          {"id": "radio.playback", "reason": "Play and Stop already control the phone stream."},
+          {"id": "reminders.screen", "reason": "TV playback screen settings are local to the TV."},
+          {"id": "reminders.adhan-background", "reason": "Phone Adhan playback always has a full background."},
+          {
+            "id": "device.companion",
+            "reason": "Miqat on Android pairs with TVs as a client and leaves the list of trusted phones on the TV."
+          },
+          {
+            "id": "prayer.facing",
+            "reason": "Android phone Qibla uses the handset compass. Manual room-bearing calibration is reserved for stationary displays."
+          },
+          {
+            "id": "display.hide-system-apps",
+            "reason": "The Android phone app leaves filtering system apps to the selected launcher."
+          },
+          {
+            "id": "display.quick-labels",
+            "reason": "The Android phone uses its own labeled controls and omits the TV quick-control label switch."
+          },
+          {
+            "id": "device.apps",
+            "reason": "The Android phone app leaves the installed-app drawer to the user’s launcher."
+          },
+          {
+            "id": "favourites.add",
+            "reason": "Android phone Home shows prayer information and omits adding launcher tiles to favourites."
+          },
+          {
+            "id": "favourites.remove",
+            "reason": "The Android phone app leaves removal from the favourite-tile list to the TV launcher."
+          },
+          {
+            "id": "favourites.move-earlier",
+            "reason": "Miqat keeps the action for moving a favourite tile earlier in the Android TV launcher."
+          },
+          {
+            "id": "favourites.move-later",
+            "reason": "Miqat keeps the action for moving a favourite tile later in the Android TV launcher."
+          },
+          {
+            "id": "favourites.replace",
+            "reason": "The Android phone app omits the TV launcher’s action for replacing a favourite tile."
+          },
+          {
+            "id": "favourites.cancel",
+            "reason": "The Android phone app leaves cancelling a favourite-tile edit to the TV’s tile editor."
+          },
+          {
+            "id": "apps.uninstall",
+            "reason": "The Android phone app leaves requests to uninstall other apps to the launcher or Android Settings."
+          },
+          {
+            "id": "reminders.large-card",
+            "reason": "This preference sizes reminders over TV content."
+          },
+          {
+            "id": "display.bar-mode",
+            "reason": "Android phone widgets and alerts provide glanceable prayer times. Prayer-bar display modes are reserved for TVs."
+          },
+          {
+            "id": "display.bar-position",
+            "reason": "The Android phone app reserves prayer-bar placement for TV displays."
+          },
+          {
+            "id": "display.bar-timeout",
+            "reason": "The Android phone app reserves timed dismissal of the expanded prayer bar for TVs."
+          },
+          {
+            "id": "display.open-bar",
+            "reason": "The Android phone opens prayer times on Home and reserves the prayer-bar shortcut for TVs."
+          },
+          {
+            "id": "device.screensaver",
+            "reason": "Miqat on Android offers its selectable system screensaver on TVs only."
+          },
+          {
+            "id": "network.settings",
+            "reason": "The Android phone app leaves opening the device’s Wi-Fi settings to the system interface."
+          },
+          {
+            "id": "device.settings",
+            "reason": "The Android phone app omits the shortcut to general Android Settings found in the TV launcher."
+          },
+          {
+            "id": "device.home",
+            "reason": "Miqat offers the Android default Home role on TVs and runs as a regular app on phones."
+          },
+          {
+            "id": "device.remote",
+            "reason": "On Android, Miqat reserves system-wide physical shortcut-button mappings for the TV launcher."
+          },
+          {
+            "id": "device.repair",
+            "reason": "Miqat reserves recovery of its launcher accessibility service for Android TV."
+          },
+          {
+            "id": "device.startup",
+            "reason": "On Android, Miqat reserves opening the selected Home launcher after boot for TVs."
+          },
+          {
+            "id": "tests.banner",
+            "reason": "The Android phone’s reminder tests exercise notifications and omit the TV-style banner preview."
+          },
+          {
+            "id": "tests.card",
+            "reason": "The Android phone’s reminder tests exercise notifications and omit the TV-style card preview."
+          },
+          {
+            "id": "pairing.open",
+            "reason": "The Android phone joins a TV’s pairing session and leaves opening the host pairing window to the TV."
+          },
+          {
+            "id": "pairing.cancel",
+            "reason": "The Android phone acts as a pairing client and leaves closing the host’s pairing window to the TV."
+          },
+          {
+            "id": "pairing.approve",
+            "reason": "The Android phone requests pairing and leaves approval of incoming phone requests to the TV host."
+          },
+          {
+            "id": "pairing.reject",
+            "reason": "The Android phone sends pairing requests and leaves rejection of incoming clients to the TV host."
+          },
+          {
+            "id": "pairing.revoke",
+            "reason": "The Android phone manages its own TV connection and leaves revoking host-issued credentials to the TV."
+          },
+          {
+            "id": "appearance.favourites",
+            "reason": "The Android phone Home layout omits the TV launcher’s choice of favourite-tile rows."
+          },
+          {
+            "id": "appearance.focus-lighting",
+            "reason": "Miqat on Android reserves focus lighting on app tiles for TV remote navigation."
+          },
+          {
+            "id": "appearance.position",
+            "reason": "The phone countdown has a fixed place in the date and city card."
+          },
+          {
+            "id": "appearance.mihrab-opacity",
+            "reason": "Phone Home displays the countdown without a mihrab panel."
+          }
+        ],
+        "gaps": []
+      },
+      "iphone": {
+        "excluded": [
+          {"id": "radio.playback", "reason": "Play and Stop already control the phone stream."},
+          {"id": "reminders.screen", "reason": "TV playback screen settings are local to the TV."},
+          {"id": "reminders.adhan-circle", "reason": "The iPhone player uses its own layout."},
+          {"id": "reminders.adhan-background", "reason": "Phone Adhan playback always has a full background."},
+          {
+            "id": "device.companion",
+            "reason": "Miqat on iPhone pairs with TVs as a client and leaves management of trusted phones on the TV."
+          },
+          {
+            "id": "prayer.facing",
+            "reason": "iPhone Qibla uses the phone’s compass. The manual room-bearing editor is reserved for stationary displays."
+          },
+          {
+            "id": "display.quick-labels",
+            "reason": "The iPhone interface supplies labels for its own controls and omits the TV quick-control label switch."
+          },
+          {
+            "id": "favourites.add",
+            "reason": "iPhone Home shows prayer information and omits adding shortcuts to an app-owned favourites list."
+          },
+          {
+            "id": "favourites.remove",
+            "reason": "The iPhone app omits the favourite-shortcut list from which this action would remove an item."
+          },
+          {
+            "id": "favourites.move-earlier",
+            "reason": "The iPhone app reserves moving a favourite shortcut earlier for the TV interface."
+          },
+          {
+            "id": "favourites.move-later",
+            "reason": "The iPhone app reserves moving a favourite shortcut later for the TV interface."
+          },
+          {
+            "id": "favourites.replace",
+            "reason": "The iPhone app omits replacement of shortcuts in the TV-style favourites list."
+          },
+          {
+            "id": "favourites.cancel",
+            "reason": "The iPhone app omits the favourite-shortcut editor and its cancel action."
+          },
+          {
+            "id": "reminders.large-card",
+            "reason": "This preference sizes reminders over TV content."
+          },
+          {
+            "id": "display.bar-mode",
+            "reason": "The iPhone app uses widgets and alerts for glanceable prayer times and omits an in-app prayer-bar mode."
+          },
+          {
+            "id": "display.bar-position",
+            "reason": "The iPhone layout omits the movable in-app prayer bar and its position setting."
+          },
+          {
+            "id": "display.bar-timeout",
+            "reason": "The iPhone app omits timed dismissal of an in-app prayer bar."
+          },
+          {
+            "id": "display.open-bar",
+            "reason": "The iPhone app opens prayer times on Home and omits a shortcut for an in-app prayer bar."
+          },
+          {
+            "id": "tests.banner",
+            "reason": "The iPhone reminder tests exercise notifications and omit an in-app banner preview."
+          },
+          {
+            "id": "tests.card",
+            "reason": "The iPhone reminder tests exercise notifications and omit an in-app reminder-card preview."
+          },
+          {
+            "id": "pairing.open",
+            "reason": "The iPhone app joins the TV’s pairing session and leaves opening a host pairing window to the TV."
+          },
+          {
+            "id": "pairing.cancel",
+            "reason": "The iPhone app acts as a pairing client and leaves cancellation of the host’s pairing window to the TV."
+          },
+          {
+            "id": "pairing.approve",
+            "reason": "The iPhone app requests pairing and leaves approval of an incoming client to the TV host."
+          },
+          {
+            "id": "pairing.reject",
+            "reason": "The iPhone app sends pairing requests and leaves rejection of an incoming phone to the TV host."
+          },
+          {
+            "id": "pairing.revoke",
+            "reason": "The iPhone app manages its own TV connection and leaves revoking another phone’s credentials to the TV host."
+          },
+          {
+            "id": "appearance.favourites",
+            "reason": "The iPhone Home layout omits the row-layout setting for app-owned favourite shortcuts."
+          },
+          {
+            "id": "appearance.focus-lighting",
+            "reason": "Miqat on iPhone reserves app-tile focus lighting for the TV interface."
+          },
+          {
+            "id": "appearance.position",
+            "reason": "The phone countdown has a fixed place in the date and city card."
+          },
+          {
+            "id": "appearance.mihrab-opacity",
+            "reason": "Phone Home displays the countdown without a mihrab panel."
+          }
+        ],
+        "gaps": [
+          {
+            "id": "about.auto-updates",
+            "state": "os-unsupported",
+            "reason": "Apple manages automatic app updates on iPhone."
+          },
+          {
+            "id": "about.check-updates",
+            "state": "os-unsupported",
+            "reason": "The iPhone app is updated through its Apple distribution channel."
+          },
+          {
+            "id": "reminders.pause-media",
+            "state": "os-unsupported",
+            "reason": "iOS audio sessions can interrupt other audio, while playback commands belong to the app playing the media."
+          },
+          {
+            "id": "display.hide-system-apps",
+            "state": "os-unsupported",
+            "reason": "iOS does not expose a general inventory of installed apps that Miqat could filter by system status."
+          },
+          {
+            "id": "device.apps",
+            "state": "os-unsupported",
+            "reason": "iOS does not expose a general list of installed, launchable apps for a third-party app drawer."
+          },
+          {
+            "id": "apps.uninstall",
+            "state": "os-unsupported",
+            "reason": "iOS does not let an ordinary app request removal of another installed app."
+          },
+          {
+            "id": "device.screensaver",
+            "state": "os-unsupported",
+            "reason": "iOS has no public role for a third-party app to supply a selectable system screensaver."
+          },
+          {
+            "id": "network.settings",
+            "state": "os-unsupported",
+            "reason": "iOS provides no public link for Miqat to open the general Wi-Fi settings panel."
+          },
+          {
+            "id": "device.settings",
+            "state": "os-unsupported",
+            "reason": "iOS provides links to Miqat’s own settings but no public link to the top-level Settings screen."
+          },
+          {
+            "id": "device.home",
+            "state": "os-unsupported",
+            "reason": "iOS does not offer a third-party default Home launcher role."
+          },
+          {
+            "id": "device.remote",
+            "state": "os-unsupported",
+            "reason": "iOS does not allow Miqat to intercept and remap physical keys across other apps."
+          },
+          {
+            "id": "device.repair",
+            "state": "os-unsupported",
+            "reason": "iOS has no equivalent to the launcher accessibility service that this control recovers."
+          },
+          {
+            "id": "device.startup",
+            "state": "os-unsupported",
+            "reason": "iOS does not allow Miqat to open its foreground interface automatically when the phone boots."
+          }
+        ]
+      }
+    }
+  },
+  "actions": [
+    {"id":"about.github","section":"about","label":"aboutGithub"},
+    {"id":"about.email","section":"about","label":"aboutEmail"},
+    {"id":"playback.controls","section":"audio","label":"phone_adhan_controls"},
+    {"id":"tests.phone-adhan","section":"audio","label":"phone_test_adhan"},
+    {"id":"tests.phone-notification","section":"audio","label":"phone_test_notification"},
+    {"id":"radio.pause","section":"radio","label":"phone_pause"}
+  ],
+  "controls": [
+    {"id":"fasting.eve","section":"fasting","kind":"toggle","label":"phone_fasting_eve","default":"false","since":9},
+    {"id":"fasting.eve-time","section":"fasting","kind":"number","editor":"time","label":"phone_fasting_eve_time","minimum":0,"maximum":1439,"step":1,"default":"1200","since":9},
+    {"id":"fasting.suhoor","section":"fasting","kind":"toggle","label":"phone_suhoor","default":"false","since":8},
+    {"id":"fasting.suhoor-minutes","section":"fasting","kind":"number","label":"phone_suhoor_minutes","minimum":5,"maximum":120,"step":5,"default":"30","since":8},
+    {"id":"fasting.iftar","section":"fasting","kind":"toggle","label":"phone_iftar","default":"false","since":8},
+    {"id":"fasting.ramadan","section":"fasting","kind":"toggle","label":"phone_fasting_ramadan","default":"true","since":8},
+    {"id":"fasting.ashura","section":"fasting","kind":"toggle","label":"phone_fasting_ashura","default":"false","since":8},
+    {"id":"fasting.arafah","section":"fasting","kind":"toggle","label":"phone_fasting_arafah","default":"false","since":8},
+    {"id":"fasting.white-days","section":"fasting","kind":"toggle","label":"phone_fasting_white_days","default":"false","since":8},
+    {"id":"fasting.monday-thursday","section":"fasting","kind":"toggle","label":"phone_fasting_monday_thursday","default":"false","since":8},
+    {"id":"prayer.week-start","section":"calculation","kind":"choice","label":"phone_week_start","choices":["6","7","1","2"],"default":"7","since":11},
+    {"id":"prayer.high-latitude","section":"calculation","kind":"choice","label":"phone_high_latitude","choices":["middle","seventh","angle"],"default":"middle"},
+    {"id":"reminders.alarm-mode","section":"audio","kind":"toggle","label":"phone_alarm_sound","default":"false","since":7},
+    {"id":"reminders.full-screen","section":"audio","kind":"toggle","label":"phone_full_screen","default":"false","since":3},
+    {"id":"reminders.volume-keys","section":"audio","kind":"toggle","label":"phone_volume_keys","default":"false","since":3},
+    {"id":"reminders.duration","section":"audio","kind":"number","label":"phone_duration","minimum":0,"maximum":600,"step":30,"default":"0"},
+    {"id":"appearance.home-background","section":"appearance","kind":"toggle","label":"phone_home_background","default":"true","since":5},
+    {"id":"prayer.background-location","section":"calculation","kind":"toggle","label":"phone_automatic_location","default":"false","since":6},
+    {"id":"prayer.travel-refresh","section":"calculation","kind":"toggle","label":"phone_travel_refresh","default":"false","since":2},
+    {"id":"quiet.enabled","section":"audio","kind":"toggle","label":"phone_quiet_enabled","default":"false","since":2},
+    {"id":"quiet.start","section":"audio","kind":"number","editor":"time","label":"phone_quiet_start","minimum":0,"maximum":1439,"step":1,"default":"1320","since":2},
+    {"id":"quiet.end","section":"audio","kind":"number","editor":"time","label":"phone_quiet_end","minimum":0,"maximum":1439,"step":1,"default":"420","since":2},
+    {"id":"quiet.mode","section":"audio","kind":"choice","label":"phone_quiet_mode","choices":["off","vibration","silent"],"default":"silent","since":2},
+    {"id":"reminders.length-percent","section":"audio","kind":"number","label":"phone_length","minimum":5,"maximum":100,"step":5,"default":"100","since":4}
+  ],
+  "perPrayer": [
+    {"suffix":"mode","kind":"choice","label":"phone_mode","choices":["off","notification","adhan","vibration","silent"],"default":"adhan"},
+    {"suffix":"voice","kind":"choice","label":"phone_prayer_voice","choices":"prayerVoices","default":"inherit"},
+    {"suffix":"before","kind":"number","label":"phone_before","minimum":0,"maximum":60,"step":1,"default":"0"},
+    {"suffix":"before-explicit","kind":"toggle","label":"phone_before_override","default":"false","since":14},
+    {"suffix":"after","kind":"number","label":"phone_after","minimum":0,"maximum":60,"step":1,"default":"0"},
+    {"suffix":"vibrate","kind":"toggle","label":"phone_vibrate","default":"false"},
+    {"suffix":"default-audio","kind":"toggle","label":"phone_default_audio","default":"true","since":2},
+    {"suffix":"volume","kind":"number","label":"appVolume","minimum":0,"maximum":100,"step":5,"default":"70","since":2},
+    {"suffix":"duration","kind":"number","label":"phone_duration","minimum":0,"maximum":600,"step":30,"default":"0","since":2},
+    {"suffix":"weekdays","kind":"number","editor":"weekdays","label":"phone_weekdays","minimum":0,"maximum":127,"step":1,"default":"127","since":2},
+    {"suffix":"enabled","kind":"toggle","label":"phone_prayer_enabled","default":"true","since":4},
+    {"suffix":"length-percent","kind":"number","label":"phone_length","minimum":5,"maximum":100,"step":5,"default":"100","since":4},
+    {"suffix":"day-0-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-0-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-1-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-1-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-2-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-2-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-3-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-3-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-4-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-4-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-5-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-5-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4},
+    {"suffix":"day-6-sound","kind":"choice","label":"phone_day_sound","choices":["inherit","adhan","notification","silent"],"default":"inherit","since":4},
+    {"suffix":"day-6-vibrate","kind":"toggle","label":"phone_day_vibrate","default":"false","since":4}
+  ]
+}

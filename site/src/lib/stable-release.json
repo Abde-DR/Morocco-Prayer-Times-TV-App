@@ -1,0 +1,14 @@
+{
+  "tag": "v0.8.1",
+  "lgAsset": "tv.miqat.webos_0.8.1_all.ipk",
+  "android": {
+    "tv.miqat.companion": {
+      "versionCode": 8001002,
+      "versionName": "0.8.1"
+    },
+    "tv.miqat.home": {
+      "versionCode": 8001002,
+      "versionName": "0.8.1"
+    }
+  }
+}

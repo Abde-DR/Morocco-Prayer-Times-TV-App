@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#21172C",
+    "lapis-900": "#30213D",
+    "lapis-800": "#432F52",
+    "lapis-700": "#5A426B",
+    "gold-400": "#D8BDE6",
+    "gold-200": "#EBD9F2",
+    "plaster-100": "#F7EEF4",
+    "mist-400": "#CCBBD4"
+  },
+  "surface": "blocks",
+  "background": "star_tiles",
+  "lighting": 20
+}

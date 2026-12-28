@@ -1,0 +1,299 @@
+import AVFoundation
+import Combine
+import MediaPlayer
+import MiqatKit
+import OSLog
+import SwiftUI
+
+struct RadioStation: Decodable, Identifiable {
+    let id: String
+    let ar: String
+    let en: String
+    let whereAr: String
+    let whereEn: String
+    let url: URL
+
+    static let catalog: [Self] = PhoneData.load("stations")
+    func title(_ preferences: PhonePreferences) -> String { preferences.arabic ? ar : en }
+    func place(_ preferences: PhonePreferences) -> String { preferences.arabic ? whereAr : whereEn }
+}
+
+@MainActor
+final class QuranRadio: ObservableObject {
+    @Published private(set) var status: String?
+    private var player: AVPlayer?
+    private var itemWatch: NSKeyValueObservation?
+    private var statusWatch: NSKeyValueObservation?
+    private var endWatch: AnyCancellable?
+    private var timeout: Task<Void, Never>?
+    private var station: RadioStation?
+    private var preferences: PhonePreferences?
+    private let adhanResume = PhoneRadioResume()
+    private var retries = 0
+    private static let maxRetries = 4
+    private static let logger = Logger(subsystem: "tv.miqat.ios", category: "radio")
+    private let remote: PhoneRemotePlayback
+    private let makePlayer: (URL) -> AVPlayer
+
+    init(remote: PhoneRemotePlayback, makePlayer: @escaping (URL) -> AVPlayer = { AVPlayer(url: $0) }) {
+        self.remote = remote
+        self.makePlayer = makePlayer
+    }
+
+    var wantsPlay: Bool {
+        switch status {
+        case "phone_radio_connecting", "phone_radio_buffering", "phone_radio_retrying", "phone_radio_live": true
+        default: false
+        }
+    }
+    var requested: Bool { wantsPlay || adhanResume.pending }
+    var hasSession: Bool { status != nil }
+
+    func play(station: RadioStation, preferences: PhonePreferences) {
+        adhanResume.cancel()
+        self.station = station
+        self.preferences = preferences
+        retries = 0
+        connect("phone_radio_connecting")
+    }
+
+    func updatePreferences(_ preferences: PhonePreferences, adhanPlaying: Bool) {
+        if let station, station.id != preferences.radioStation {
+            if wantsPlay && !adhanPlaying, let next = RadioStation.catalog.first(where: { $0.id == preferences.radioStation }) {
+                play(station: next, preferences: preferences)
+            } else {
+                stop()
+            }
+            return
+        }
+        self.preferences = preferences
+        if !preferences.radioResume { adhanResume.cancel() }
+        if station != nil { metadata() }
+    }
+
+    func pause() {
+        guard requested else { return }
+        adhanResume.cancel()
+        closeStream()
+        status = "phone_radio_paused"
+        metadata()
+    }
+
+    func pauseForAdhan(_ adhan: Bool, preferences: PhonePreferences) {
+        let wasPlaying = wantsPlay
+        self.preferences = preferences
+        adhanResume.interrupt(engaged: wasPlaying, adhan: adhan, enabled: preferences.radioResume)
+        remote.end(.radio)
+        guard wasPlaying else { return }
+        closeStream()
+        status = "phone_radio_adhan"
+    }
+
+    func adhanEnded(_ preferences: PhonePreferences) {
+        let sameStation = station?.id == preferences.radioStation
+        if adhanResume.finish(enabled: preferences.radioResume, sameStation: sameStation), let station {
+            play(station: station, preferences: preferences)
+        } else if status == "phone_radio_adhan" {
+            status = "phone_radio_paused"
+        }
+    }
+
+    func stop() {
+        guard hasSession else { return }
+        adhanResume.cancel()
+        closeStream()
+        remote.end(.radio)
+        station = nil
+        status = nil
+    }
+
+    private func connect(_ message: String) {
+        closeStream()
+        guard let station, station.url.scheme == "https" else { stop(); return }
+        status = message
+        let session = AVAudioSession.sharedInstance()
+        do {
+            try session.setCategory(.playback)
+            try session.setActive(true)
+        } catch {
+            Self.logger.error("Radio audio session activation failed: \(error.localizedDescription, privacy: .private)")
+            status = "phone_radio_failed"
+            return
+        }
+        let source = makePlayer(station.url)
+        player = source
+        guard let item = source.currentItem else {
+            Self.logger.error("Radio player has no current item")
+            closeStream()
+            status = "phone_radio_failed"
+            return
+        }
+        itemWatch = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+            guard item.status == .failed else { return }
+            Task { @MainActor in
+                if self?.player?.currentItem === item { self?.retry() }
+            }
+        }
+        let center = NotificationCenter.default
+        endWatch = center.publisher(for: AVPlayerItem.didPlayToEndTimeNotification, object: item)
+            .merge(with: center.publisher(for: AVPlayerItem.failedToPlayToEndTimeNotification, object: item))
+            .sink { [weak self, weak item] _ in
+                Task { @MainActor in
+                    guard let self, let item, self.player?.currentItem === item else { return }
+                    self.retry()
+                }
+            }
+        statusWatch = source.observe(\.timeControlStatus, options: [.new]) { [weak self] source, _ in
+            Task { @MainActor in
+                guard let self, self.player === source else { return }
+                if source.timeControlStatus == .playing {
+                    self.resetRetriesAfterStablePlayback()
+                    self.status = "phone_radio_live"
+                    self.metadata()
+                } else if source.timeControlStatus == .waitingToPlayAtSpecifiedRate {
+                    self.status = "phone_radio_buffering"
+                    self.armTimeout()
+                }
+            }
+        }
+        remote.begin(.radio) { [weak self] action in
+            guard let self else { return }
+            switch action {
+            case .play: self.resume()
+            case .pause: self.pause()
+            case .toggle: if self.wantsPlay { self.pause() } else { self.resume() }
+            case .stop: self.stop()
+            }
+        }
+        metadata()
+        source.play()
+        armTimeout()
+    }
+
+    private func armTimeout() {
+        timeout?.cancel()
+        timeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(16))
+            if !Task.isCancelled { self?.retry() }
+        }
+    }
+
+    private func resetRetriesAfterStablePlayback() {
+        timeout?.cancel()
+        guard retries > 0 else { return }
+        timeout = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(30))
+            if !Task.isCancelled { self?.retries = 0 }
+        }
+    }
+
+    private func retry() {
+        closeStream()
+        if retries < Self.maxRetries {
+            retries += 1
+            status = "phone_radio_retrying"
+            metadata()
+            let delay = Duration.milliseconds(1500 * retries)
+            timeout = Task { [weak self] in
+                try? await Task.sleep(for: delay)
+                if !Task.isCancelled { self?.connect("phone_radio_connecting") }
+            }
+        } else {
+            status = "phone_radio_failed"
+            metadata()
+        }
+    }
+
+    private func closeStream() {
+        timeout?.cancel()
+        statusWatch = nil
+        itemWatch = nil
+        endWatch = nil
+        guard let player else { return }
+        self.player = nil
+        player.pause()
+        player.replaceCurrentItem(with: nil)
+        do { try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        catch { Self.logger.error("Radio audio session deactivation failed: \(error.localizedDescription, privacy: .private)") }
+    }
+
+    private func metadata() {
+        guard let station, let preferences, status != "phone_radio_adhan" else { return }
+        var info: [String: Any] = [
+            MPMediaItemPropertyTitle: station.title(preferences),
+            MPMediaItemPropertyArtist: station.place(preferences),
+            MPNowPlayingInfoPropertyIsLiveStream: true,
+            MPNowPlayingInfoPropertyPlaybackRate: status == "phone_radio_live" ? 1 : 0,
+        ]
+        if let artwork = PhoneRemotePlayback.artwork(preferences) { info[MPMediaItemPropertyArtwork] = artwork }
+        remote.publish(info, for: .radio)
+    }
+
+    private func resume() {
+        guard !wantsPlay, let station, let preferences else { return }
+        play(station: station, preferences: preferences)
+    }
+}
+
+struct RadioSettings: View {
+    @EnvironmentObject private var radio: QuranRadio
+    @EnvironmentObject private var audio: PhoneAdhan
+    @Binding var preferences: PhonePreferences
+    @State private var query = ""
+
+    var body: some View {
+        let stationPicker = PhoneUi.bindRadioStation()
+        let stations = RadioStation.catalog.filter { stationPicker.choices.contains($0.id) }
+        let station = stations.first { $0.id == preferences.radioStation } ?? stations[0]
+        Form {
+            Section {
+                LabeledContent(station.title(preferences), value: station.place(preferences))
+                if let status = radio.status {
+                    Text(preferences.text(status)).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("radio.status")
+                }
+                if radio.requested {
+                    PhoneUi.bindRadioStop().button(preferences) { radio.stop() }
+                } else {
+                    PhoneUi.bindRadioPlay().button(preferences) { play(station) }
+                        .disabled(audio.prayer != nil)
+                }
+            }
+            Section {
+                PhoneUi.bindRadioResume().toggle($preferences)
+            }
+            Section {
+                ForEach(stations.filter(matches)) { option in
+                    stationPicker.identify(Button {
+                        guard option.id != station.id else { return }
+                        preferences.radioStation = option.id
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(option.title(preferences))
+                                Text(option.place(preferences)).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if option.id == station.id { Image(systemName: "checkmark") }
+                        }
+                    }, option: option.id)
+                }
+            } header: {
+                Text(stationPicker.title(preferences))
+            }
+        }
+        .miqatSettingsSurface(preferences)
+        .navigationTitle(preferences.text("phone_radio"))
+        .searchable(text: $query, prompt: preferences.text("phone_search"))
+    }
+
+    private func play(_ station: RadioStation) {
+        guard audio.prayer == nil else { return }
+        audio.stop(previewOnly: true)
+        radio.play(station: station, preferences: preferences)
+    }
+
+    private func matches(_ station: RadioStation) -> Bool {
+        query.isEmpty || [station.en, station.ar, station.whereEn, station.whereAr].contains { $0.localizedStandardContains(query) }
+    }
+}

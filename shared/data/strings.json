@@ -1,0 +1,1295 @@
+{
+  "settingsFiles": {"en": "Settings files", "ar": "ملفات الإعدادات"},
+  "settingsImport": {"en": "Import settings", "ar": "استيراد الإعدادات"},
+  "settingsExport": {"en": "Export settings", "ar": "تصدير الإعدادات"},
+  "settingsShare": {"en": "Share settings", "ar": "مشاركة الإعدادات"},
+  "settingsSelectAll": {"en": "Select all", "ar": "تحديد الكل"},
+  "settingsClear": {"en": "Clear selection", "ar": "إلغاء التحديد"},
+  "settingsCategory": {"en": "Category", "ar": "الفئة"},
+  "settingsOverwrite": {"en": "Overwrite", "ar": "استبدال"},
+  "aboutMiqat": {"ar": "عن ميقات", "en": "About Miqat"},
+  "aboutVersion": {"ar": "الإصدار", "en": "Version"},
+  "aboutDeveloper": {"ar": "تطوير عبد الرحمن حجاج", "en": "Developed by Abdelrahman Hajjaj"},
+  "aboutSadaqah": {"ar": "أسأل الله أن ينفع بميقات ويجعله صدقة جارية.", "en": "I hope Miqat continues to benefit people as a sadaqah jariyah."},
+  "aboutGithub": {"ar": "الملاحظات عبر GitHub", "en": "Feedback on GitHub"},
+  "aboutEmail": {"ar": "الملاحظات عبر البريد الإلكتروني", "en": "Feedback by email"},
+  "aboutBrowserUnavailable": {"ar": "لا يوجد متصفح لفتح GitHub", "en": "No browser available to open GitHub"},
+  "aboutCheckUpdates": {"ar": "التحقق من التحديثات", "en": "Check for updates"},
+  "aboutAutoUpdates": {"ar": "تثبيت التحديثات تلقائيًا", "en": "Install updates automatically"},
+  "startupShowInput": {"ar": "عرض مدخل عند التشغيل", "en": "Show input at startup"},
+  "startupInput": {"ar": "مدخل بدء التشغيل", "en": "Startup input"},
+  "lookRow": {"ar": "فاتح أو داكن", "en": "Light or dark"},
+  "lookModes": {"ar": ["داكن", "فاتح", "تلقائي"], "en": ["Dark", "Light", "Automatic"]},
+  "paletteOwn": {"ar": "أنشئ ألوانك", "en": "Make your own"},
+  "paletteAccent": {"ar": "اللون المميز", "en": "Accent colour"},
+  "palettePage": {"ar": "لون الصفحة", "en": "Page colour"},
+  "accentNames": {"ar": ["ذهبي", "خوخي", "وردي", "ليلكي", "أزرق", "أزرق مخضر", "أخضر", "عاجي"], "en": ["Gold", "Peach", "Rose", "Lilac", "Blue", "Teal", "Green", "Ivory"]},
+  "pageNames": {"ar": ["أزرق مخضر", "أزرق", "ليلكي", "وردي", "بني", "أخضر", "رمادي", "أسود"], "en": ["Teal", "Blue", "Lilac", "Rose", "Brown", "Green", "Grey", "Black"]},
+  "paletteColour": {"ar": "اللون", "en": "Colour"},
+  "paletteRed": {"ar": "أحمر", "en": "Red"},
+  "paletteGreen": {"ar": "أخضر", "en": "Green"},
+  "prayer_fajr": {"ar": "الفجر", "en": "Fajr"},
+  "section_prayer": {"ar": "صلوات", "en": "Prayers"},
+  "section_adhan": {"ar": "أذان", "en": "Adhan"},
+  "section_display": {"ar": "عرض", "en": "Display"},
+  "section_timezone": {"ar": "التوقيت", "en": "Timezone"},
+  "section_about": {"ar": "حول", "en": "About"},
+  "prayer_method": {"ar": "طريقة حساب الصلاة", "en": "Prayer Method"},
+  "city_selection": {"ar": "اختيار المدينة", "en": "Select City"},
+  "iqama_durations": {"ar": "مدة الإقامة بعد الأذان (دقائق)", "en": "Iqama Durations (min)"},
+  "hijri_offset": {"ar": "تعديل التاريخ الهجري (يوم)", "en": "Hijri Offset (days)"},
+  "adhan_toggle": {"ar": "تشغيل صوت الأذان", "en": "Adhan Sound"},
+  "adhan_volume": {"ar": "مستوى صوت الأذان", "en": "Adhan Volume"},
+  "adhan_voice": {"ar": "صوت الأذان", "en": "Adhan Voice"},
+  "clock_format": {"ar": "تنسيق الساعة", "en": "Clock Format"},
+  "keep_awake": {"ar": "بقاء الشاشة مضاءة", "en": "Keep Screen Awake"},
+  "pause_media": {"ar": "إيقاف الوسائط أثناء الأذان", "en": "Pause Media During Adhan"},
+  "prayer_offsets": {"ar": "Offsets prayer times", "en": "Prayer Time Offsets"},
+  "timezone": {"ar": " zona الزمنية", "en": "Timezone"},
+  "auto_update": {"ar": "التحديث التلقائي", "en": "Auto Update"},
+  "version": {"ar": "الإصدار", "en": "Version"},
+  "credits": {"ar": "credits", "en": "Credits"},
+  "changelog": {"ar": "تغييرات الإصدار", "en": "Changelog"},
+  "iqama_fajr": {"ar": "فجر", "en": "Fajr Iqama"},
+  "iqama_dhuhr": {"ar": "ظهر", "en": "Dhuhr Iqama"},
+  "iqama_asr": {"ar": "عصر", "en": "Asr Iqama"},
+  "iqama_maghrib": {"ar": "مغرب", "en": "Maghrib Iqama"},
+  "iqama_isha": {"ar": "عشاء", "en": "Isha Iqama"},
+  "method_morocco": {"ar": "وزارة الأوقاف المغربية", "en": "Ministry of Endowments (Morocco)"},
+  "method_umm_al_qura": {"ar": "العقيدة القرآنية", "en": "Umm Al-Qura"},
+  "method_mwl": {"ar": "مجمع اللغة الإسلامية العالمية", "en": "Muslim World League"},
+  "method_karachi": {"ar": "kraci", "en": "Karachi"},
+  "method_dubai": {"ar": "دبي", "en": "Dubai"},
+  "method_kuwait": {"ar": "الكويت", "en": "Kuwait"},
+  "method_qatar": {"ar": "قطر", "en": "Qatar"},
+  "method_egyptian": {"ar": "المصري", "en": "Egyptian"}
+  "prayer_dhuhr": {"ar": "الظهر", "en": "Dhuhr"},
+  "prayer_asr": {"ar": "العصر", "en": "Asr"},
+  "prayer_maghrib": {"ar": "المغرب", "en": "Maghrib"},
+  "prayer_isha": {"ar": "العشاء", "en": "Isha"},
+  "prayer_time_arrived": {"ar": "حان وقت الصلاة", "en": "Prayer time has arrived"},
+  "prayer_city_selected": {"ar": "مدينة المغرب", "en": "Moroccan city selected"}
+  "paletteBlue": {"ar": "أزرق", "en": "Blue"},
+  "tvClockFallback": {"ar": "التلفاز · ١٢ ساعة افتراضيًا", "en": "TV · 12 h fallback"},
+  "aboutCheckingUpdates": {"ar": "جارٍ التحقق من التحديثات…", "en": "Checking for updates…"},
+  "aboutNoUpdate": {"ar": "لا يوجد إصدار مستقر أحدث.", "en": "No newer stable version is available."},
+  "aboutNewUpdate": {"ar": "يتوفر تحديث", "en": "Update available"},
+  "aboutUpdateFailed": {"ar": "تعذر التحقق من التحديثات. حاول مرة أخرى.", "en": "Couldn’t check for updates. Try again."},
+  "aboutInstallUpdate": {"ar": "تنزيل وتثبيت", "en": "Download and install"},
+  "aboutDownloadingUpdate": {"ar": "جارٍ تنزيل التحديث…", "en": "Downloading update…"},
+  "aboutPhoneUpdate": {"ar": "تحديث طلبه هاتفك", "en": "Update requested from your phone"},
+  "aboutUpToDate": {"ar": "ميقات محدّث.", "en": "Miqat is up to date."},
+  "aboutVerifyingUpdate": {"ar": "جارٍ التحقّق من التحديث…", "en": "Verifying update…"},
+  "aboutChangelog": {"ar": "سجل التغييرات", "en": "Changelog"},
+  "aboutCredits": {"ar": "شكر وتقدير", "en": "Credits"},
+  "adhanScreen": {"ar": "شاشة الأذان", "en": "Adhan screen"},
+  "adhanCircle": {"ar": "إطار دائري للأذان", "en": "Circular Adhan frame"},
+  "adhanBackground": {"ar": "خلفية كاملة لشاشة الأذان", "en": "Full-screen Adhan background"},
+  "pauseMediaForAdhan": {
+    "ar": "إيقاف الوسائط الأخرى مؤقتًا عند الأذان",
+    "en": "Pause other media for Adhan"
+  },
+  "aboutInstallUpdateFailed": {"ar": "تعذر تنزيل التحديث أو تثبيته. حاول مرة أخرى.", "en": "Couldn’t download or install the update. Try again."},
+  "ref": {
+    "ar": "النساء 103",
+    "en": "An-Nisa 4:103",
+    "d": true
+  },
+  "adhanMuteInput": {
+    "ar": "كتم صوت HDMI",
+    "en": "Mute HDMI"
+  },
+  "adhanHideInput": {
+    "ar": "إخفاء مدخل HDMI",
+    "en": "Hide HDMI"
+  },
+  "nextPrayer": {
+    "ar": "الصلاة القادمة",
+    "en": "NEXT PRAYER"
+  },
+  "fajrEnds": {
+    "ar": "ينتهي وقت الفجر",
+    "en": "FAJR ENDS"
+  },
+  "today": {
+    "ar": "مواقيت اليوم والقبلة",
+    "en": "Today & Qibla"
+  },
+  "settings": {
+    "ar": "الإعدادات",
+    "en": "Settings"
+  },
+  "fav": {
+    "ar": "المفضلة",
+    "en": "FAVOURITES"
+  },
+  "addFavourite": {
+    "ar": "إضافة إلى المفضلة",
+    "en": "Add to favourites"
+  },
+  "removeFavourite": {
+    "ar": "إزالة من المفضلة",
+    "en": "Remove from favourites"
+  },
+  "replaceFavourite": {
+    "ar": "استبدال تطبيق في المفضلة",
+    "en": "Replace a favourite"
+  },
+  "uninstall": {
+    "ar": "إلغاء التثبيت",
+    "en": "Uninstall"
+  },
+  "focusLighting": {
+    "ar": "إضاءة حسب التطبيق",
+    "en": "App focus lighting"
+  },
+  "focusLightingHelp": {
+    "ar": "تتغير إضاءة الخلفية قليلًا حسب التطبيق المحدد",
+    "en": "Gently tint the background using the selected app's colours"
+  },
+  "hideSystemApps": {
+    "ar": "إخفاء تطبيقات النظام من كل التطبيقات",
+    "en": "Hide system apps in All apps"
+  },
+  "hideSystemAppsHelp": {
+    "ar": "تبقى الوسائط والألعاب ومتجر Play ظاهرة",
+    "en": "Media apps, games and Play Store stay visible"
+  },
+  "recentApps": {
+    "ar": "التطبيقات الأخيرة",
+    "en": "RECENT APPS"
+  },
+  "adhanAt": {
+    "ar": "الأذان",
+    "en": "Adhan at"
+  },
+  "nowTag": {
+    "ar": "الآن",
+    "en": "NOW"
+  },
+  "nextTag": {
+    "ar": "التالية",
+    "en": "NEXT"
+  },
+  "nextTagSunrise": {
+    "ar": "التالي",
+    "en": "NEXT"
+  },
+  "jumuahLabel": {
+    "ar": "صلاة الجمعة",
+    "en": "JUMU'AH"
+  },
+  "jumuah": {
+    "ar": "الجمعة",
+    "en": "Jumu'ah"
+  },
+  "kahf": {
+    "ar": "سورة الكهف اليوم",
+    "en": "Surat Al-Kahf today"
+  },
+  "iftarIn": {
+    "ar": "الإفطار بعد",
+    "en": "IFTAR IN"
+  },
+  "iftar": {
+    "ar": "الإفطار",
+    "en": "Iftar"
+  },
+  "iftarTag": {
+    "ar": "الإفطار",
+    "en": "IFTAR"
+  },
+  "suhoorTag": {
+    "ar": "الإمساك",
+    "en": "SUHOOR"
+  },
+  "comingSoon": {
+    "ar": "هذه الشاشة قادمة في التحديث التالي",
+    "en": "This screen comes in the next update"
+  },
+  "open": {
+    "ar": "فتح {app}",
+    "en": "Open {app}"
+  },
+  "network": {
+    "ar": "إعدادات الشبكة",
+    "en": "Network settings"
+  },
+  "apLabel": {
+    "ar": "اقتربت الصلاة",
+    "en": "PRAYER APPROACHING"
+  },
+  "apOk": {
+    "ar": "حسنًا",
+    "en": "Got it"
+  },
+  "nowLabel": {
+    "ar": "حان الآن وقت صلاة",
+    "en": "IT'S TIME FOR"
+  },
+  "play": {
+    "ar": "تشغيل الأذان",
+    "en": "Play adhan"
+  },
+  "stop": {
+    "ar": "إيقاف الأذان",
+    "en": "Stop adhan"
+  },
+  "dismiss": {
+    "ar": "إغلاق",
+    "en": "Dismiss"
+  },
+  "radio": {
+    "ar": "الإذاعة",
+    "en": "Radio"
+  },
+  "stationRow": {
+    "ar": "المحطة",
+    "en": "Station"
+  },
+  "stationGroups": {
+    "ar": [
+      "إذاعات القرآن الكريم",
+      "القرّاء"
+    ],
+    "en": [
+      "Quran radio stations",
+      "Reciters"
+    ]
+  },
+  "radioPlay": {
+    "ar": "تشغيل",
+    "en": "Play"
+  },
+  "radioStop": {
+    "ar": "إيقاف",
+    "en": "Stop"
+  },
+  "screenOff": {
+    "ar": "إطفاء الشاشة",
+    "en": "Screen off"
+  },
+  "sectionRadio": {
+    "ar": "الإذاعة",
+    "en": "Radio"
+  },
+  "afterAdhanRow": {
+    "ar": "بعد الأذان",
+    "en": "After the adhan"
+  },
+  "afterAdhanHelp": {
+    "ar": "تتوقف الإذاعة أثناء الأذان ثم…",
+    "en": "The radio pauses for the adhan, then…"
+  },
+  "afterAdhanChoices": {
+    "ar": [
+      "تُستأنف",
+      "تبقى متوقفة"
+    ],
+    "en": [
+      "Resumes",
+      "Stays off"
+    ]
+  },
+  "radioDarkRow": {
+    "ar": "إطفاء الشاشة أثناء الاستماع",
+    "en": "Screen off while listening"
+  },
+  "radioDarkChoices": {
+    "ar": [
+      "مع شاشة التوقف",
+      "بعدها بـ 15 د",
+      "أبدًا"
+    ],
+    "en": [
+      "With screensaver",
+      "15 min later",
+      "Never"
+    ]
+  },
+  "testPrayerAlerts": {
+    "ar": "تجربة التذكير والأذان",
+    "en": "Test reminders & adhan"
+  },
+  "testPrayerHelp": {
+    "ar": "معاينة الشريط أو شاشة الأذان بإعداداتك الحالية",
+    "en": "Preview the banner or adhan screen with your current settings"
+  },
+  "testPrayerChoices": {
+    "ar": [
+      "شريط التذكير",
+      "شاشة الأذان"
+    ],
+    "en": [
+      "Reminder banner",
+      "Adhan popup"
+    ]
+  },
+  "callCloseRow": {
+    "ar": "إغلاق شاشة الأذان",
+    "en": "Close the adhan screen"
+  },
+  "callCloseHelp": {
+    "ar": "ثم تعود إلى ما كنت تشاهده",
+    "en": "Then back to what you were watching"
+  },
+  "callCloseChoices": {
+    "choices": [
+      {"value": "0", "ar": "بعد الأذان", "en": "After adhan"},
+      {"value": "1", "ar": "1 د", "en": "1 min"},
+      {"value": "5", "ar": "5 د", "en": "5 min"},
+      {"value": "10", "ar": "10 د", "en": "10 min"}
+    ]
+  },
+  "voiceRow": {
+    "ar": "صوت الأذان",
+    "en": "Adhan voice"
+  },
+  "voiceHelp": {
+    "ar": "لكل الصلوات عدا الفجر · يُسمع عند التنقل في القائمة",
+    "en": "Every prayer but Fajr · plays as you move through the list"
+  },
+  "fajrVoiceRow": {
+    "ar": "أذان الفجر",
+    "en": "Fajr adhan"
+  },
+  "fajrVoiceHelp": {
+    "ar": "يُفضَّل أذان فيه «الصلاة خير من النوم»",
+    "en": "Best with “prayer is better than sleep”"
+  },
+  "allTitle": {
+    "ar": "كل التطبيقات",
+    "en": "All apps"
+  },
+  "back": {
+    "ar": "رجوع",
+    "en": "Back"
+  },
+  "chip": {
+    "ar": "{prayer} بعد",
+    "en": "{prayer} in"
+  },
+  "notFav": {
+    "ar": "اضغط مطولًا على OK لوضعه في المفضلة",
+    "en": "Hold OK to put it in favourites"
+  },
+  "moveEarlier": {
+    "ar": "تقديمه في المفضلة",
+    "en": "Move earlier in favourites"
+  },
+  "moveLater": {
+    "ar": "تأخيره في المفضلة",
+    "en": "Move later in favourites"
+  },
+  "putInPlaceOf": {
+    "ar": "ضعه في المفضلة مكان {app}",
+    "en": "Put in favourites instead of {app}"
+  },
+  "cancel": {
+    "ar": "إلغاء",
+    "en": "Cancel"
+  },
+  "favourite": {
+    "ar": "مفضل",
+    "en": "Favourite"
+  },
+  "dayTitle": {
+    "ar": "مواقيت اليوم",
+    "en": "Today's prayers"
+  },
+  "home": {
+    "ar": "الرئيسية",
+    "en": "Home"
+  },
+  "sectionPrayer": {
+    "ar": "مواقيت الصلاة",
+    "en": "Prayer times"
+  },
+  "sectionReminders": {
+    "ar": "التنبيهات والأذان",
+    "en": "Reminders & adhan"
+  },
+  "sectionDisplay": {
+    "ar": "العرض واللغة",
+    "en": "Display & language"
+  },
+  "sectionDevice": {
+    "ar": "إعدادات الجهاز",
+    "en": "Device settings"
+  },
+  "preview": {
+    "ar": "العصر اليوم بهذه الإعدادات",
+    "en": "Asr today with these settings"
+  },
+  "location": {
+    "ar": "الموقع",
+    "en": "Location"
+  },
+  "country": {
+    "ar": "الدولة",
+    "en": "Country"
+  },
+  "region": {
+    "ar": "المنطقة",
+    "en": "Region"
+  },
+  "regions": {
+    "ar": [
+      "الدول العربية",
+      "آسيا",
+      "أوروبا",
+      "الأمريكتان",
+      "أفريقيا",
+      "أوقيانوسيا"
+    ],
+    "en": [
+      "Arab world",
+      "Asia",
+      "Europe",
+      "Americas",
+      "Africa",
+      "Oceania"
+    ]
+  },
+  "method": {
+    "ar": "طريقة الحساب",
+    "en": "Calculation method"
+  },
+  "cityDefaultMethod": {
+    "ar": "حسب المدينة",
+    "en": "City default"
+  },
+  "asrSchool": {
+    "ar": "مذهب العصر",
+    "en": "Asr school"
+  },
+  "asrSchoolHelp": {
+    "ar": "يغيّر وقت العصر فقط",
+    "en": "Only changes the Asr time"
+  },
+  "asrSchools": {
+    "ar": [
+      "الجمهور",
+      "الحنفي"
+    ],
+    "en": [
+      "Standard",
+      "Hanafi"
+    ]
+  },
+  "hijriAdjust": {
+    "ar": "تعديل التاريخ الهجري",
+    "en": "Hijri date adjustment"
+  },
+  "roomHelp": {
+    "ar": "لمعرفة القبلة بالنسبة لمكان جلوسك",
+    "en": "So the Qibla is shown from where you sit"
+  },
+  "notSet": {
+    "ar": "لم يُحدَّد",
+    "en": "Not set"
+  },
+  "remind": {
+    "ar": "التنبيه قبل الصلاة",
+    "en": "Remind me before prayer"
+  },
+  "remindHelp": {
+    "ar": "على الرئيسية وفوق الفيديو",
+    "en": "On Home and over video"
+  },
+  "remindChoices": {
+    "choices": [
+      {"value": "5", "ar": "5 د", "en": "5 min"},
+      {"value": "10", "ar": "10 د", "en": "10 min"},
+      {"value": "15", "ar": "15 د", "en": "15 min"},
+      {"value": "20", "ar": "20 د", "en": "20 min"},
+      {"value": "30", "ar": "30 د", "en": "30 min"},
+      {"value": "0", "ar": "إيقاف", "en": "Off"}
+    ]
+  },
+  "largeReminderCard": {
+    "ar": "بطاقة تذكير كبيرة",
+    "en": "Large reminder card"
+  },
+  "remindVoiceRow": {
+    "ar": "تذكير صوتي",
+    "en": "Spoken reminder"
+  },
+  "remindVoiceHelp": {
+    "ar": "«اقترب موعد صلاة …» مع التذكير",
+    "en": "Says «اقترب موعد صلاة …» with the reminder"
+  },
+  "announceRow": {
+    "ar": "إعلان دخول الوقت",
+    "en": "Announce the time"
+  },
+  "announceHelp": {
+    "ar": "«حان الآن موعد صلاة …» للصلاة التي أذانها متوقف",
+    "en": "Says «حان الآن موعد صلاة …» when a prayer's adhan is off"
+  },
+  "adhanRow": {
+    "ar": "الأذان",
+    "en": "Adhan"
+  },
+  "adhanHelp": {
+    "ar": "يُشغَّل عند دخول الوقت · يمكن إيقافه لكل صلاة",
+    "en": "Plays when the time begins · can be muted per prayer"
+  },
+  "language": {
+    "ar": "اللغة",
+    "en": "Language"
+  },
+  "languageHelp": {
+    "ar": "«التلفاز» يتبع لغة التلفاز",
+    "en": "“TV” follows the TV's language"
+  },
+  "digits": {
+    "ar": "الأرقام",
+    "en": "Digits"
+  },
+  "automatic": {
+    "ar": "تلقائي",
+    "en": "Automatic"
+  },
+  "clockRow": {
+    "ar": "الساعة",
+    "en": "Clock"
+  },
+  "clockHelp": {
+    "ar": "«التلفاز» يتبع إعداد الوقت في التلفاز",
+    "en": "“TV” follows the TV's time setting"
+  },
+  "clocks": {
+    "ar": [
+      "التلفاز",
+      "12 س",
+      "24 س"
+    ],
+    "en": [
+      "TV",
+      "12 h",
+      "24 h"
+    ]
+  },
+  "networkRow": {
+    "ar": "إعدادات الشبكة في التلفاز",
+    "en": "TV network settings"
+  },
+  "networkHelp": {
+    "ar": "واي فاي وإيثرنت",
+    "en": "Wi-Fi and Ethernet"
+  },
+  "deviceRow": {
+    "ar": "إعدادات التلفاز",
+    "en": "TV settings"
+  },
+  "deviceHelp": {
+    "ar": "الصورة والصوت والتطبيقات والنظام",
+    "en": "Picture, sound, apps and system"
+  },
+  "saved": {
+    "ar": "✓  تم الحفظ",
+    "en": "✓  Saved"
+  },
+  "qibla": {
+    "ar": "القبلة",
+    "en": "QIBLA"
+  },
+  "north": {
+    "ar": "الشمال ▲",
+    "en": "▲ North"
+  },
+  "qiblaHint": {
+    "ar": "وجّه الشمال على البوصلة نحو الشمال الحقيقي",
+    "en": "Line up the compass north with true north"
+  },
+  "bellToggle": {
+    "ar": "تشغيل/إيقاف الأذان لهذه الصلاة",
+    "en": "Adhan on/off for this prayer"
+  },
+  "rowNow": {
+    "ar": "الآن",
+    "en": "now"
+  },
+  "tvMarker": {
+    "ar": "التلفاز ▲",
+    "en": "▲ TV"
+  },
+  "roomTitle": {
+    "ar": "اتجاه الغرفة",
+    "en": "Room direction"
+  },
+  "roomTip": {
+    "ar": "قف مواجهًا للتلفاز، وافتح تطبيق البوصلة في هاتفك وأمسكه مستويًا أمامك، ثم اضبط الرقم هنا على ما تقرؤه. يكفي ذلك مرة واحدة ما دام التلفاز في مكانه.",
+    "en": "Stand facing the TV, open the compass app on your phone and hold it flat in front of you, then set the number here to what it reads. Once is enough while the TV stays where it is."
+  },
+  "roomKeys": {
+    "ar": "◀ ▶  ٥°     ▲ ▼  ٤٥°     OK  حفظ     رجوع  إلغاء",
+    "en": "◀ ▶  5°     ▲ ▼  45°     OK  Save     Back  Cancel"
+  },
+  "prayerNames": {
+    "ar": [
+      "الفجر",
+      "الشروق",
+      "الظهر",
+      "العصر",
+      "المغرب",
+      "العشاء"
+    ],
+    "en": [
+      "Fajr",
+      "Sunrise",
+      "Dhuhr",
+      "Asr",
+      "Maghrib",
+      "Isha"
+    ]
+  },
+  "hijriMonths": {
+    "ar": [
+      "محرم",
+      "صفر",
+      "ربيع الأول",
+      "ربيع الآخر",
+      "جمادى الأولى",
+      "جمادى الآخرة",
+      "رجب",
+      "شعبان",
+      "رمضان",
+      "شوال",
+      "ذو القعدة",
+      "ذو الحجة"
+    ],
+    "en": [
+      "Muharram",
+      "Safar",
+      "Rabi' al-Awwal",
+      "Rabi' al-Thani",
+      "Jumada al-Ula",
+      "Jumada al-Akhirah",
+      "Rajab",
+      "Sha'ban",
+      "Ramadan",
+      "Shawwal",
+      "Dhu al-Qadah",
+      "Dhu al-Hijjah"
+    ]
+  },
+  "hijriSuffix": {
+    "ar": " هـ",
+    "en": " AH"
+  },
+  "themeRow": {
+    "ar": "الألوان",
+    "en": "Colours"
+  },
+  "appearancePresets": {
+    "ar": "السمات",
+    "en": "Themes"
+  },
+  "appearanceDraftHelp": {
+    "ar": "معاينة السمة والخلفية",
+    "en": "Theme and background preview"
+  },
+  "backgroundRow": {
+    "ar": "الخلفية",
+    "en": "Background"
+  },
+  "lightingRow": {
+    "ar": "الإضاءة المحيطية",
+    "en": "Ambient light"
+  },
+  "appearanceCycle": {
+    "ar": "تغيير المظهر عشوائيًا",
+    "en": "Random appearance"
+  },
+  "appearanceCycleHelp": {
+    "ar": "سمة وخلفية عشوائيتان أثناء عرض الرئيسية",
+    "en": "Random theme and background while Home is visible"
+  },
+  "appearanceCycleChoices": {
+    "choices": [
+      {"value": "0", "ar": "إيقاف", "en": "Off"},
+      {"value": "15", "ar": "كل ١٥ دقيقة", "en": "Every 15 minutes"},
+      {"value": "30", "ar": "كل ٣٠ دقيقة", "en": "Every 30 minutes"}
+    ]
+  },
+  "skyMotion": {"en": "Twinkling stars", "ar": "تلألؤ النجوم"},
+  "counterclockwise": {"ar": "حلقة العد التنازلي عكس عقارب الساعة", "en": "Counterclockwise countdown ring"},
+  "prayerGlow": {"en": "Prayer indicator glow", "ar": "توهج مؤشر الصلاة"},
+  "reduceMotion": {
+    "ar": "تقليل الحركة",
+    "en": "Reduce motion"
+  },
+  "screensaver": {
+    "ar": "شاشة التوقف",
+    "en": "Screensaver"
+  },
+  "saverSystem": {
+    "ar": "إعدادات شاشة التوقف والصور",
+    "en": "Screensaver and photo settings"
+  },
+  "homeSettings": {
+    "ar": "الشاشة الرئيسية الافتراضية",
+    "en": "Default Home"
+  },
+  "prayerDock": {
+    "ar": "شريط الصلاة",
+    "en": "Prayer bar"
+  },
+  "openDock": {
+    "ar": "فتح شريط الصلاة",
+    "en": "Open prayer bar"
+  },
+  "quickLabels": {
+    "ar": "أسماء أزرار الوصول السريع",
+    "en": "Quick control labels"
+  },
+  "dockPosition": {
+    "ar": "موضع شريط الصلاة",
+    "en": "Prayer bar position"
+  },
+  "dockPositions": {
+    "ar": [
+      "أعلى",
+      "أسفل"
+    ],
+    "en": [
+      "Top",
+      "Bottom"
+    ]
+  },
+  "collapseDock": {
+    "ar": "طي",
+    "en": "Collapse"
+  },
+  "dockDisabled": {
+    "ar": "شريط الصلاة مغلق في الإعدادات",
+    "en": "Prayer bar is off in Settings"
+  },
+  "dockModes": {
+    "ar": [
+      "مخفي حتى فتحه",
+      "تبويب صغير",
+      "مغلق"
+    ],
+    "en": [
+      "Hidden until opened",
+      "Small prayer tab",
+      "Off"
+    ]
+  },
+  "colourButtons": {
+    "ar": [
+      "الأحمر",
+      "الأخضر",
+      "الأصفر",
+      "الأزرق"
+    ],
+    "en": [
+      "Red",
+      "Green",
+      "Yellow",
+      "Blue"
+    ]
+  },
+  "liveTv": {
+    "ar": "التلفزيون المباشر",
+    "en": "Live TV"
+  },
+  "inputsTitle": {
+    "ar": "المداخل",
+    "en": "Inputs"
+  },
+  "advancedInputs": {
+    "ar": "المداخل المتقدمة",
+    "en": "Advanced inputs"
+  },
+  "inputsSystem": {
+    "ar": "قائمة مداخل التلفزيون",
+    "en": "TV input menu"
+  },
+  "prayerOffsets": {
+    "ar": "تعديل مواقيت الصلاة بالدقائق",
+    "en": "Prayer time offsets"
+  },
+  "prayerOffsetsHelp": {
+    "ar": "لكل صلاة: السالب أبكر والموجب لاحقًا · يشمل التذكير والأذان",
+    "en": "Per prayer: minus is earlier, plus is later · includes reminders and adhan"
+  },
+  "remoteButtons": {
+    "ar": "تخصيص أزرار التحكم",
+    "en": "Remote buttons"
+  },
+  "pressButton": {
+    "ar": "اضغط زرًا لتخصيصه",
+    "en": "Press a button to assign"
+  },
+  "pressButtonHelp": {
+    "ar": "اضغط زر اختصار في جهاز التحكم ثم اختر التطبيق. أزرار التنقل والصوت والطاقة تبقى كما هي. إذا فتح الزر تطبيقًا آخر، ارجع واختر الزر من القائمة.",
+    "en": "Press a shortcut button on your remote, then choose an app. Navigation, volume and power keep their usual function. If the button opens another app, return and select it from the list."
+  },
+  "buttonPreviewHelp": {
+    "ar": "على التلفزيون، اضغط زر جهاز التحكم هنا. هذه المعاينة تعرض أزرارًا وتطبيقات تجريبية فقط.",
+    "en": "On your TV, press the remote button here. This preview shows example buttons and apps only."
+  },
+  "enableButtons": {
+    "ar": "تفعيل خدمة أزرار التحكم",
+    "en": "Enable the remote button service"
+  },
+  "buttonsFailed": {
+    "ar": "تعذّر حفظ الأزرار أو استعادتها. حاول مرة أخرى.",
+    "en": "Could not save or restore the buttons. Please try again."
+  },
+  "buttonAppMissing": {
+    "ar": "هذا التطبيق لم يعد متاحًا. اختر تطبيقًا آخر.",
+    "en": "This app is no longer available. Choose another app."
+  },
+  "buttonNames": {
+    "ar": [
+      "اختصار الإعدادات",
+      "الإعدادات",
+      "التلفزيون",
+      "المعلومات",
+      "الويب"
+    ],
+    "en": [
+      "Settings shortcut",
+      "Settings",
+      "TV",
+      "Info",
+      "Web"
+    ]
+  },
+  "restoreButtons": {
+    "ar": "استعادة أزرار التلفزيون الأصلية",
+    "en": "Restore original TV buttons"
+  },
+  "serviceHealth": {
+    "ar": "خدمة الأذان والتذكير",
+    "en": "Prayer and reminder service"
+  },
+  "serviceHelp": {
+    "ar": "إيقاف الخدمة يوقف تنبيهات الصلاة",
+    "en": "Prayer alerts need this service enabled"
+  },
+  "serviceRunning": {
+    "ar": "تعمل",
+    "en": "Running"
+  },
+  "serviceStopped": {
+    "ar": "متوقفة — فتح الإعدادات",
+    "en": "Stopped — open settings"
+  },
+  "repairService": {
+    "ar": "استعادة خدمة الصلاة تلقائيًا",
+    "en": "Recover prayer service"
+  },
+  "repairHelp": {
+    "ar": "عند العودة للرئيسية بعد إيقاف التطبيق",
+    "en": "When Home opens after the app was stopped"
+  },
+  "systemUnavailable": {
+    "ar": "هذه الصفحة غير متاحة على التلفزيون",
+    "en": "This settings page is unavailable on this TV"
+  },
+  "applyAppearance": {
+    "ar": "تطبيق السمة",
+    "en": "Apply theme"
+  },
+  "appearancePreview": {
+    "ar": "معاينة الرئيسية",
+    "en": "Home preview"
+  },
+  "sectionAppearance": {
+    "ar": "الرئيسية والمظهر",
+    "en": "Home & appearance"
+  },
+  "themeNames": {
+    "ar": [
+      "ميقات",
+      "الشفق القطبي",
+      "جمر",
+      "تلال الشاي",
+      "بحيرة القمر",
+      "وردي",
+      "الساحل الذهبي",
+      "أمطار موسمية",
+      "زجاج",
+      "صقيع",
+      "سينما",
+      "كربون",
+      "نيون",
+      "مخطط",
+      "إشارة",
+      "أركيد",
+      "قمم الغسق",
+      "واحة",
+      "نحاس أصفر",
+      "فسيفساء",
+      "مخصصة"
+    ],
+    "en": [
+      "Miqat",
+      "Aurora sky",
+      "Ember",
+      "Tea hills",
+      "Moon lake",
+      "Rose",
+      "Golden coast",
+      "Monsoon",
+      "Glass",
+      "Frost",
+      "Cinema",
+      "Carbon",
+      "Neon",
+      "Blueprint",
+      "Signal",
+      "Arcade",
+      "Dusk peaks",
+      "Oasis",
+      "Brass",
+      "Mosaic",
+      "Custom"
+    ]
+  },
+  "homeLayout": {
+    "ar": "تخطيط الرئيسية",
+    "en": "Home layout"
+  },
+  "homeCountdown": {
+    "ar": "العد التنازلي للصلاة",
+    "en": "Prayer countdown"
+  },
+  "homeCountdowns": {
+    "ar": [
+      "كامل",
+      "شريط مدمج",
+      "مخفي"
+    ],
+    "en": [
+      "Full",
+      "Compact bar",
+      "Hidden"
+    ]
+  },
+  "homePosition": {
+    "ar": "موضع العد التنازلي",
+    "en": "Countdown position"
+  },
+  "homeSides": {
+    "ar": [
+      "تلقائي",
+      "يسار",
+      "يمين"
+    ],
+    "en": [
+      "Auto",
+      "Left",
+      "Right"
+    ]
+  },
+  "homeBars": {
+    "ar": [
+      "أعلى",
+      "أسفل"
+    ],
+    "en": [
+      "Top",
+      "Bottom"
+    ]
+  },
+  "homePrayers": {
+    "ar": "معلومات الصلاة",
+    "en": "Prayer information"
+  },
+  "homePrayerModes": {
+    "ar": [
+      "جميع المواقيت",
+      "الحالية فقط",
+      "القادمة فقط",
+      "الحالية والقادمة",
+      "مخفية"
+    ],
+    "en": [
+      "All times",
+      "Current only",
+      "Next only",
+      "Current and next",
+      "Hidden"
+    ]
+  },
+  "homeReset": {
+    "ar": "استعادة التخطيط الافتراضي",
+    "en": "Reset layout to default"
+  },
+  "homeHelp": {
+    "ar": "اختر التخطيط والمظهر. تُحفظ التغييرات فورًا.",
+    "en": "Choose your layout and style. Changes save immediately."
+  },
+  "homeFavourites": {
+    "ar": "تخطيط التطبيقات",
+    "en": "App layout"
+  },
+  "noCurrentPrayer": {
+    "ar": "لا توجد صلاة حالية",
+    "en": "No current prayer"
+  },
+  "homeLayouts": {
+    "ar": [
+      "تلقائي",
+      "كلاسيكي — صف واحد"
+    ],
+    "en": [
+      "Automatic",
+      "Classic — one row"
+    ]
+  },
+  "backgroundNames": {
+    "ar": [
+      "حسب السمة",
+      "شبكة هندسية",
+      "سادة",
+      "بانوراما",
+      "ضوء النهار",
+      "جبال",
+      "كثبان",
+      "هالة",
+      "سماء الليل",
+      "أقواس كاملة",
+      "نجوم ثمانية",
+      "نسيج هندسي",
+      "زخرفة نباتية",
+      "بلاط معيّن",
+      "وريدات",
+      "فسيفساء سداسية",
+      "خطوط منسابة",
+      "قمم الغسق",
+      "الساحل الذهبي",
+      "بحيرة القمر",
+      "الشفق القطبي",
+      "تلال الشاي",
+      "أمطار موسمية",
+      "بصمة ميقات",
+      "هدوء ميقات"
+    ],
+    "en": [
+      "Theme",
+      "Geometric lattice",
+      "Solid",
+      "Panorama",
+      "Daylight",
+      "Mountains",
+      "Dunes",
+      "Halo",
+      "Night sky",
+      "Whole arches",
+      "Eight-point stars",
+      "Woven lattice",
+      "Botanical scroll",
+      "Diamond tiles",
+      "Floral rosettes",
+      "Hexagon mosaic",
+      "Flowing lines",
+      "Dusk peaks",
+      "Golden coast",
+      "Moon lake",
+      "Aurora sky",
+      "Tea hills",
+      "Monsoon",
+      "Miqat signature",
+      "Miqat quiet"
+    ]
+  },
+  "buttonActions": {
+    "ar": [
+      "الأصلي",
+      "الرئيسية",
+      "التطبيقات",
+      "المداخل",
+      "الإعدادات",
+      "شريط الصلاة"
+    ],
+    "en": [
+      "Original",
+      "Home",
+      "All apps",
+      "Inputs",
+      "Settings",
+      "Prayer bar"
+    ]
+  },
+  "timeZone": {
+    "ar": "التوقيت",
+    "en": "Time zone"
+  },
+  "systemTimeZone": {
+    "ar": "توقيت التلفاز",
+    "en": "TV time zone"
+  },
+  "scheduledAlerts": {
+    "ar": "التنبيهات المجدولة",
+    "en": "Scheduled alerts"
+  },
+  "appVolume": {
+    "ar": "مستوى صوت الأذان",
+    "en": "Adhan volume"
+  },
+  "perPrayerAdhan": {
+    "ar": "أذان كل صلاة",
+    "en": "Per-prayer adhan switches"
+  },
+  "dockAutoHide": {
+    "ar": "إخفاء الشريط تلقائيًا",
+    "en": "Hide prayer bar after"
+  },
+  "dockAutoHideChoices": {
+    "ar": ["يدويًا", "10 ث", "20 ث", "30 ث"],
+    "en": ["Manual", "10 sec", "20 sec", "30 sec"]
+  },
+  "clockScreen": {
+    "ar": "شاشة الساعة",
+    "en": "Clock screen"
+  },
+  "tvApps": {
+    "ar": "تطبيقات التلفاز",
+    "en": "TV apps"
+  },
+  "startupLauncher": {
+    "ar": "فتح المشغل عند تشغيل التلفاز",
+    "en": "Open launcher after TV starts"
+  },
+  "exitToInput": {
+    "ar": "الخروج للمدخل الأصلي",
+    "en": "Exit to native input"
+  },
+  "testPrayer": {
+    "ar": "الصلاة المستخدمة للاختبار",
+    "en": "Test prayer"
+  },
+  "testBanner": {
+    "ar": "اختبار لافتة التذكير",
+    "en": "Test reminder banner"
+  },
+  "testCard": {
+    "ar": "اختبار بطاقة التذكير",
+    "en": "Test reminder card"
+  },
+  "testAdhanShort": {
+    "ar": "اختبار الأذان لمدة ١٢ ثانية",
+    "en": "Test adhan for 12 seconds"
+  },
+  "testAdhanFull": {
+    "ar": "تشغيل الأذان كاملًا",
+    "en": "Play full adhan"
+  },
+  "testSpoken": {
+    "ar": "اختبار التذكير الصوتي",
+    "en": "Test spoken reminder"
+  },
+  "testAnnouncement": {
+    "ar": "اختبار إعلان وقت الصلاة",
+    "en": "Test prayer-time announcement"
+  },
+  "testBackground": {
+    "ar": "اختبار خدمة الخلفية بعد ٣٠ ثانية",
+    "en": "Test background service in 30 seconds"
+  },
+  "cancelTest": {
+    "ar": "إلغاء الاختبار المؤجل",
+    "en": "Cancel scheduled test"
+  },
+  "testScheduled": {
+    "ar": "الأذان التجريبي بعد ٣٠ ثانية",
+    "en": "Test adhan in 30 seconds"
+  },
+  "testCancelled": {
+    "ar": "أُلغي الاختبار",
+    "en": "Test cancelled"
+  },
+  "testServiceUnavailable": {
+    "ar": "خدمة أزرار الريموت غير متاحة",
+    "en": "Remote buttons service unavailable"
+  },
+  "testAudioUnavailable": {
+    "ar": "تعذّر تشغيل الصوت",
+    "en": "Audio unavailable"
+  },
+  "testBannerUnavailable": {
+    "ar": "لافتة التذكير غير متاحة الآن",
+    "en": "Reminder banner unavailable now"
+  },
+  "resetOffsets": {
+    "ar": "إعادة الدقائق إلى الصفر",
+    "en": "Reset adjustments"
+  },
+  "checkOnline": {
+    "ar": "مقارنة المواقيت عبر الإنترنت",
+    "en": "Check online"
+  },
+  "onlineHelp": {
+    "ar": "مقارنة مع AlAdhan دون تغيير المواقيت أو التنبيهات المحسوبة.",
+    "en": "Compare with AlAdhan without changing calculated times or reminders."
+  },
+  "onlineLoading": {
+    "ar": "جارٍ التحقق من AlAdhan…",
+    "en": "Checking AlAdhan…"
+  },
+  "onlineUnavailable": {
+    "ar": "تعذرت المقارنة عبر الإنترنت. حاول مرة أخرى لاحقًا.",
+    "en": "Online check unavailable. Try again later."
+  },
+  "onlineCalculated": {
+    "ar": "الحساب المحلي",
+    "en": "Calculated"
+  },
+  "onlineReference": {
+    "ar": "AlAdhan",
+    "en": "AlAdhan"
+  },
+  "onlineDifference": {
+    "ar": "الفارق بالدقائق (AlAdhan − الحساب)",
+    "en": "AlAdhan − calculated (min)"
+  },
+  "uiSize": {
+    "ar": "حجم الواجهة",
+    "en": "Interface size"
+  },
+  "uiSizeHelp": {
+    "ar": "كل الشاشات وشريط الصلاة",
+    "en": "All screens and the prayer bar"
+  },
+  "companionPhones":{"ar":"الهواتف المقترنة","en":"Paired phones"},
+  "pairPhone":{"ar":"إقران هاتف","en":"Pair phone"},
+  "approvePhone":{"ar":"السماح للهاتف","en":"Approve phone"},
+  "rejectPhone":{"ar":"رفض الهاتف","en":"Reject phone"},
+  "revokePhone":{"ar":"إلغاء الوصول","en":"Revoke access"},
+  "pairingLoading":{"ar":"جارٍ تجهيز الاتصال الآمن…","en":"Preparing secure connection…"},
+  "pairingUnavailable":{"ar":"الاتصال الآمن غير متاح على هذا التلفاز","en":"Secure connection unavailable on this TV"},
+  "pairingNetwork":{"ar":"وصّل الهاتف والتلفاز بالشبكة المنزلية نفسها","en":"Connect phone and TV to the same home network"},
+  "pairingScan":{"ar":"امسح الرمز من تطبيق الهاتف","en":"Scan with the phone companion"},
+  "pairingConfirm":{"ar":"تحقّق من تطابق الرمز على الهاتف ثم وافق بريموت التلفاز","en":"Check the code matches the phone, then approve with the TV remote"},
+  "pairingWaiting":{"ar":"بانتظار إكمال الهاتف للإقران…","en":"Waiting for the phone to complete pairing…"},
+  "pairingExpired":{"ar":"انتهت صلاحية الرمز","en":"Pairing code expired"},
+  "pairingEmpty":{"ar":"لا توجد هواتف مقترنة","en":"No paired phones"},
+  "pairingForeground":{"ar":"يبقى الاتصال متاحاً أثناء فتح التطبيق","en":"Connection is available while the app is open"},
+  "pairProtocolUpdate":{"ar":"حدّث ميقات على تلفازك","en":"Update Miqat on your TV"},
+  "pairPhoneProtocolUpdate":{"ar":"حدّث ميقات على هاتفك","en":"Update Miqat on your phone"},
+  "pairingFailed":{"ar":"تعذّر حفظ التغيير. حاول مجدداً.","en":"Could not save the change. Try again."},
+  "onlineAdvisory": {
+    "ar": "مقارنة استرشادية. الحساب المحلي يتضمن تعديلاتك المحفوظة؛ مواقيت AlAdhan لا تتضمنها. قد يختلف التقريب أو العرف المحلي.",
+    "en": "Advisory comparison. Calculated times include your saved offsets; AlAdhan values do not. Rounding and local conventions may differ."
+  },
+  "customizeAppearance": {
+    "ar": "تخصيص",
+    "en": "Customize"
+  },
+  "mihrabOpacity": {
+    "ar": "عتامة لوحة العد التنازلي",
+    "en": "Countdown panel opacity"
+  },
+  "mihrabOpacityHelp": {
+    "ar": "موصى به: 85%",
+    "en": "Recommended: 85%"
+  }
+}

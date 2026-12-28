@@ -1,0 +1,887 @@
+[
+  {
+    "id": "prayer.location",
+    "kind": "choice",
+    "label": "location",
+    "save": "immediate",
+    "choices": "cities"
+  },
+  {
+    "id": "prayer.method",
+    "kind": "choice",
+    "label": "method",
+    "save": "immediate",
+    "choices": "methods"
+  },
+  {
+    "id": "prayer.asr",
+    "kind": "choice",
+    "label": "asrSchool",
+    "save": "immediate",
+    "choices": [
+      "shafi",
+      "hanafi"
+    ]
+  },
+  {
+    "id": "prayer.zone",
+    "kind": "choice",
+    "label": "timeZone",
+    "save": "immediate",
+    "choices": "zones"
+  },
+  {
+    "id": "prayer.hijri",
+    "kind": "number",
+    "label": "hijriAdjust",
+    "save": "immediate",
+    "range": "hijri-offset"
+  },
+  {
+    "id": "prayer.facing",
+    "kind": "number",
+    "label": "roomTitle",
+    "save": "immediate",
+    "range": "bearing"
+  },
+  {
+    "id": "prayer.today",
+    "kind": "action",
+    "label": "today",
+    "save": "action"
+  },
+  {
+    "id": "prayer.online",
+    "kind": "action",
+    "label": "checkOnline",
+    "save": "action"
+  },
+  {
+    "id": "reminders.enabled",
+    "kind": "toggle",
+    "label": "scheduledAlerts",
+    "save": "immediate"
+  },
+  {
+    "id": "prayer.offsets",
+    "kind": "action",
+    "label": "prayerOffsets",
+    "save": "action"
+  },
+  {
+    "id": "reminders.before",
+    "kind": "choice",
+    "label": "remind",
+    "save": "immediate",
+    "choices": [
+      "5",
+      "10",
+      "15",
+      "20",
+      "30",
+      "0"
+    ]
+  },
+  {
+    "id": "reminders.large-card",
+    "kind": "toggle",
+    "label": "largeReminderCard",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.spoken",
+    "kind": "toggle",
+    "label": "remindVoiceRow",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.adhan",
+    "kind": "toggle",
+    "label": "adhanRow",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.pause-media",
+    "kind": "toggle",
+    "label": "pauseMediaForAdhan",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.announce",
+    "kind": "toggle",
+    "label": "announceRow",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.voice",
+    "kind": "choice",
+    "label": "voiceRow",
+    "save": "immediate",
+    "choices": "voices"
+  },
+  {
+    "id": "reminders.fajr-voice",
+    "kind": "choice",
+    "label": "fajrVoiceRow",
+    "save": "immediate",
+    "choices": "voices"
+  },
+  {
+    "id": "reminders.volume",
+    "kind": "number",
+    "label": "appVolume",
+    "save": "immediate",
+    "range": "percent",
+    "bounds": [
+      0,
+      100,
+      5
+    ]
+  },
+  {
+    "id": "reminders.screen",
+    "kind": "action",
+    "label": "adhanScreen",
+    "save": "action"
+  },
+  {
+    "id": "reminders.close",
+    "kind": "choice",
+    "label": "callCloseRow",
+    "save": "immediate",
+    "choices": [
+      "0",
+      "1",
+      "5",
+      "10"
+    ]
+  },
+  {
+    "id": "reminders.adhan-circle",
+    "kind": "toggle",
+    "label": "adhanCircle",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.adhan-background",
+    "kind": "toggle",
+    "label": "adhanBackground",
+    "save": "immediate"
+  },
+  {
+    "id": "reminders.per-prayer",
+    "kind": "action",
+    "label": "perPrayerAdhan",
+    "save": "action"
+  },
+  {
+    "id": "tests.open",
+    "kind": "action",
+    "label": "testPrayerAlerts",
+    "save": "action"
+  },
+  {
+    "id": "radio.station",
+    "kind": "choice",
+    "label": "stationRow",
+    "save": "immediate",
+    "choices": "stations"
+  },
+  {
+    "id": "radio.playback",
+    "kind": "toggle",
+    "label": "radio",
+    "save": "immediate"
+  },
+  {
+    "id": "radio.play",
+    "kind": "action",
+    "label": "radioPlay",
+    "save": "action"
+  },
+  {
+    "id": "radio.stop",
+    "kind": "action",
+    "label": "radioStop",
+    "save": "action"
+  },
+  {
+    "id": "radio.resume",
+    "kind": "toggle",
+    "label": "afterAdhanRow",
+    "save": "immediate"
+  },
+  {
+    "id": "radio.screen-off",
+    "kind": "choice",
+    "label": "radioDarkRow",
+    "save": "immediate",
+    "choices": [
+      "0",
+      "15",
+      "-1"
+    ]
+  },
+  {
+    "id": "display.language",
+    "kind": "choice",
+    "label": "language",
+    "save": "immediate",
+    "choices": [
+      "system",
+      "ar",
+      "en"
+    ]
+  },
+  {
+    "id": "display.digits",
+    "kind": "choice",
+    "label": "digits",
+    "save": "immediate",
+    "choices": [
+      "auto",
+      "western",
+      "eastern"
+    ]
+  },
+  {
+    "id": "display.clock",
+    "kind": "choice",
+    "label": "clockRow",
+    "save": "immediate",
+    "choices": [
+      "system",
+      "12",
+      "24"
+    ]
+  },
+  {
+    "id": "display.size",
+    "kind": "number",
+    "label": "uiSize",
+    "save": "immediate",
+    "range": "ui-scale",
+    "bounds": [
+      80,
+      150,
+      10
+    ]
+  },
+  {
+    "id": "display.hide-system-apps",
+    "kind": "toggle",
+    "label": "hideSystemApps",
+    "save": "immediate"
+  },
+  {
+    "id": "display.quick-labels",
+    "kind": "toggle",
+    "label": "quickLabels",
+    "save": "immediate"
+  },
+  {
+    "id": "display.bar-mode",
+    "kind": "choice",
+    "label": "prayerDock",
+    "save": "immediate",
+    "choices": [
+      "hidden",
+      "tab",
+      "off"
+    ]
+  },
+  {
+    "id": "display.bar-position",
+    "kind": "choice",
+    "label": "dockPosition",
+    "save": "immediate",
+    "choices": [
+      "top",
+      "bottom"
+    ]
+  },
+  {
+    "id": "display.bar-timeout",
+    "kind": "choice",
+    "label": "dockAutoHide",
+    "save": "immediate",
+    "choices": [
+      "0",
+      "10",
+      "20",
+      "30"
+    ]
+  },
+  {
+    "id": "display.open-bar",
+    "kind": "action",
+    "label": "openDock",
+    "save": "action"
+  },
+  {
+    "id": "display.open-clock",
+    "kind": "action",
+    "label": "clockScreen",
+    "save": "action"
+  },
+  {
+    "id": "appearance.countdown",
+    "kind": "choice",
+    "label": "homeCountdown",
+    "save": "immediate",
+    "choices": [
+      "mihrab",
+      "compact",
+      "hidden"
+    ]
+  },
+  {
+    "id": "appearance.position",
+    "kind": "choice",
+    "label": "homePosition",
+    "save": "immediate",
+    "choices": [
+      "auto",
+      "left",
+      "right",
+      "top",
+      "bottom"
+    ]
+  },
+  {
+    "id": "appearance.prayers",
+    "kind": "choice",
+    "label": "homePrayers",
+    "save": "immediate",
+    "choices": [
+      "all",
+      "current",
+      "next",
+      "both",
+      "none"
+    ]
+  },
+  {
+    "id": "appearance.favourites",
+    "kind": "choice",
+    "label": "homeFavourites",
+    "save": "immediate",
+    "choices": [
+      "two_rows",
+      "classic"
+    ]
+  },
+  {
+    "id": "appearance.mode",
+    "kind": "choice",
+    "label": "lookRow",
+    "save": "immediate",
+    "choices": [
+      "dark",
+      "light",
+      "system"
+    ]
+  },
+  {
+    "id": "appearance.presets",
+    "kind": "choice",
+    "label": "appearancePresets",
+    "save": "apply",
+    "choices": "presets"
+  },
+  {
+    "id": "appearance.advanced",
+    "kind": "action",
+    "label": "customizeAppearance",
+    "save": "action"
+  },
+  {
+    "id": "appearance.theme",
+    "kind": "choice",
+    "label": "themeRow",
+    "save": "apply",
+    "choices": "themes"
+  },
+  {
+    "id": "appearance.background",
+    "kind": "choice",
+    "label": "backgroundRow",
+    "save": "apply",
+    "choices": "backgrounds"
+  },
+  {
+    "id": "appearance.palette",
+    "kind": "action",
+    "label": "paletteOwn",
+    "save": "action"
+  },
+  {
+    "id": "appearance.cancel",
+    "kind": "action",
+    "label": "cancel",
+    "save": "action"
+  },
+  {
+    "id": "appearance.apply",
+    "kind": "action",
+    "label": "applyAppearance",
+    "save": "action"
+  },
+  {
+    "id": "appearance.mihrab-opacity",
+    "kind": "number",
+    "label": "mihrabOpacity",
+    "save": "immediate",
+    "range": "mihrab-opacity"
+  },
+  {
+    "id": "appearance.lighting",
+    "kind": "number",
+    "label": "lightingRow",
+    "save": "immediate",
+    "range": "percent"
+  },
+  {
+    "id": "appearance.cycle",
+    "kind": "choice",
+    "label": "appearanceCycle",
+    "save": "immediate",
+    "choices": [
+      "0",
+      "15",
+      "30"
+    ]
+  },
+  {
+    "id": "appearance.focus-lighting",
+    "kind": "toggle",
+    "label": "focusLighting",
+    "save": "immediate"
+  },
+  {
+    "id": "appearance.sky-motion",
+    "kind": "toggle",
+    "label": "skyMotion",
+    "save": "immediate"
+  },
+  {
+    "id": "appearance.counterclockwise",
+    "kind": "toggle",
+    "label": "counterclockwise",
+    "save": "immediate"
+  },
+  {
+    "id": "appearance.prayer-glow",
+    "kind": "toggle",
+    "label": "prayerGlow",
+    "save": "immediate"
+  },
+  {
+    "id": "appearance.reduce-motion",
+    "kind": "toggle",
+    "label": "reduceMotion",
+    "save": "immediate"
+  },
+  {
+    "id": "appearance.reset",
+    "kind": "action",
+    "label": "homeReset",
+    "save": "action"
+  },
+  {
+    "id": "appearance.home",
+    "kind": "action",
+    "label": "home",
+    "save": "action"
+  },
+  {
+    "id": "network.settings",
+    "kind": "action",
+    "label": "networkRow",
+    "save": "action"
+  },
+  {
+    "id": "device.settings",
+    "kind": "action",
+    "label": "deviceRow",
+    "save": "action"
+  },
+  {
+    "id": "device.home",
+    "kind": "action",
+    "label": "homeSettings",
+    "save": "action"
+  },
+  {
+    "id": "device.inputs",
+    "kind": "action",
+    "label": "inputsTitle",
+    "save": "action"
+  },
+  {
+    "id": "device.apps",
+    "kind": "action",
+    "label": "tvApps",
+    "save": "action"
+  },
+  {
+    "id": "device.screensaver",
+    "kind": "action",
+    "label": "screensaver",
+    "save": "action"
+  },
+  {
+    "id": "device.remote",
+    "kind": "action",
+    "label": "remoteButtons",
+    "save": "action"
+  },
+  {
+    "id": "device.health",
+    "kind": "action",
+    "label": "serviceHealth",
+    "save": "action"
+  },
+  {
+    "id": "device.repair",
+    "kind": "toggle",
+    "label": "repairService",
+    "save": "immediate"
+  },
+  {
+    "id": "device.about",
+    "kind": "action",
+    "label": "aboutMiqat",
+    "save": "action"
+  },
+  {
+    "id": "about.check-updates",
+    "kind": "action",
+    "label": "aboutCheckUpdates",
+    "save": "action"
+  },
+  {
+    "id": "about.auto-updates",
+    "kind": "toggle",
+    "label": "aboutAutoUpdates",
+    "save": "immediate"
+  },
+  {
+    "id": "about.changelog",
+    "kind": "action",
+    "label": "aboutChangelog",
+    "save": "action"
+  },
+  {
+    "id": "about.credits",
+    "kind": "action",
+    "label": "aboutCredits",
+    "save": "action"
+  },
+  {
+    "id": "device.startup",
+    "kind": "toggle",
+    "label": "startupLauncher",
+    "save": "immediate"
+  },
+  {
+    "id": "device.startup-show-input",
+    "kind": "toggle",
+    "label": "startupShowInput",
+    "save": "immediate"
+  },
+  {
+    "id": "device.startup-input",
+    "kind": "choice",
+    "label": "startupInput",
+    "save": "immediate",
+    "choices": [
+      "DTV",
+      "ATV",
+      "HDMI_1",
+      "HDMI_2",
+      "HDMI_3",
+      "HDMI_4",
+      "AV_1",
+      "AV_2",
+      "COMP_1"
+    ]
+  },
+  {
+    "id": "device.exit-input",
+    "kind": "action",
+    "label": "exitToInput",
+    "save": "action"
+  },
+  {
+    "id": "tests.prayer",
+    "kind": "choice",
+    "label": "testPrayer",
+    "save": "immediate",
+    "choices": [
+      "0",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "tests.banner",
+    "kind": "action",
+    "label": "testBanner",
+    "save": "action"
+  },
+  {
+    "id": "tests.card",
+    "kind": "action",
+    "label": "testCard",
+    "save": "action"
+  },
+  {
+    "id": "tests.adhan-short",
+    "kind": "action",
+    "label": "testAdhanShort",
+    "save": "action"
+  },
+  {
+    "id": "tests.adhan-full",
+    "kind": "action",
+    "label": "testAdhanFull",
+    "save": "action"
+  },
+  {
+    "id": "tests.spoken",
+    "kind": "action",
+    "label": "testSpoken",
+    "save": "action"
+  },
+  {
+    "id": "tests.announcement",
+    "kind": "action",
+    "label": "testAnnouncement",
+    "save": "action"
+  },
+  {
+    "id": "tests.background",
+    "kind": "action",
+    "label": "testBackground",
+    "save": "action"
+  },
+  {
+    "id": "tests.cancel",
+    "kind": "action",
+    "label": "cancelTest",
+    "save": "action"
+  },
+  {
+    "id": "offsets.fajr",
+    "kind": "number",
+    "label": "prayerNames:0",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.sunrise",
+    "kind": "number",
+    "label": "prayerNames:1",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.dhuhr",
+    "kind": "number",
+    "label": "prayerNames:2",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.asr",
+    "kind": "number",
+    "label": "prayerNames:3",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.maghrib",
+    "kind": "number",
+    "label": "prayerNames:4",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.isha",
+    "kind": "number",
+    "label": "prayerNames:5",
+    "save": "immediate",
+    "range": "prayer-offset"
+  },
+  {
+    "id": "offsets.reset",
+    "kind": "action",
+    "label": "resetOffsets",
+    "save": "action"
+  },
+  {
+    "id": "prayer.adhan-fajr",
+    "kind": "toggle",
+    "label": "prayerNames:0",
+    "save": "immediate"
+  },
+  {
+    "id": "prayer.adhan-dhuhr",
+    "kind": "toggle",
+    "label": "prayerNames:2",
+    "save": "immediate"
+  },
+  {
+    "id": "prayer.adhan-asr",
+    "kind": "toggle",
+    "label": "prayerNames:3",
+    "save": "immediate"
+  },
+  {
+    "id": "prayer.adhan-maghrib",
+    "kind": "toggle",
+    "label": "prayerNames:4",
+    "save": "immediate"
+  },
+  {
+    "id": "prayer.adhan-isha",
+    "kind": "toggle",
+    "label": "prayerNames:5",
+    "save": "immediate"
+  },
+  {
+    "id": "favourites.add",
+    "kind": "action",
+    "label": "addFavourite",
+    "save": "action"
+  },
+  {
+    "id": "favourites.remove",
+    "kind": "action",
+    "label": "removeFavourite",
+    "save": "action"
+  },
+  {
+    "id": "favourites.move-earlier",
+    "kind": "action",
+    "label": "moveEarlier",
+    "save": "action"
+  },
+  {
+    "id": "favourites.move-later",
+    "kind": "action",
+    "label": "moveLater",
+    "save": "action"
+  },
+  {
+    "id": "favourites.replace",
+    "kind": "action",
+    "label": "replaceFavourite",
+    "save": "action"
+  },
+  {
+    "id": "favourites.cancel",
+    "kind": "action",
+    "label": "cancel",
+    "save": "action"
+  },
+  {
+    "id": "device.companion",
+    "kind": "action",
+    "label": "companionPhones",
+    "save": "action"
+  },
+  {
+    "id": "pairing.open",
+    "kind": "action",
+    "label": "pairPhone",
+    "save": "action"
+  },
+  {
+    "id": "pairing.cancel",
+    "kind": "action",
+    "label": "cancel",
+    "save": "action"
+  },
+  {
+    "id": "pairing.approve",
+    "kind": "action",
+    "label": "approvePhone",
+    "save": "action"
+  },
+  {
+    "id": "pairing.reject",
+    "kind": "action",
+    "label": "rejectPhone",
+    "save": "action"
+  },
+  {
+    "id": "pairing.revoke",
+    "kind": "action",
+    "label": "revokePhone",
+    "save": "action"
+  },
+  {
+    "id": "adhan.quiet-input",
+    "kind": "action",
+    "label": "adhanMuteInput",
+    "save": "action"
+  },
+  {
+    "id": "apps.uninstall",
+    "kind": "action",
+    "label": "uninstall",
+    "save": "action"
+  },
+  {
+    "id": "files.open",
+    "kind": "action",
+    "label": "settingsFiles",
+    "save": "action"
+  },
+  {
+    "id": "files.import",
+    "kind": "action",
+    "label": "settingsImport",
+    "save": "action"
+  },
+  {
+    "id": "files.export",
+    "kind": "action",
+    "label": "settingsExport",
+    "save": "action"
+  },
+  {
+    "id": "files.share",
+    "kind": "action",
+    "label": "settingsShare",
+    "save": "action"
+  },
+  {
+    "id": "files.select-all",
+    "kind": "action",
+    "label": "settingsSelectAll",
+    "save": "action"
+  },
+  {
+    "id": "files.clear",
+    "kind": "action",
+    "label": "settingsClear",
+    "save": "action"
+  },
+  {
+    "id": "files.category",
+    "kind": "action",
+    "label": "settingsCategory",
+    "save": "action"
+  },
+  {
+    "id": "files.overwrite",
+    "kind": "action",
+    "label": "settingsOverwrite",
+    "save": "action"
+  }
+]

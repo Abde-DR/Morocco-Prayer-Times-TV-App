@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from shared/design/mihrab/tokens.json by site/scripts/tokens.mjs. Do not edit: run `npm run tokens` in site/. -->
+<resources>
+    <color name="lapis_900">#ff0a2d33</color>
+</resources>

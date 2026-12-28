@@ -1,0 +1,52 @@
+[
+  {
+    "id": "about.auto-updates",
+    "state": "os-unsupported",
+    "reason": "The webOS app relies on the store or a paired installer to install updates."
+  },
+  {
+    "id": "reminders.pause-media",
+    "state": "os-unsupported",
+    "reason": "Retail webOS provides no supported playback command for another app or an HDMI source."
+  },
+  {
+    "id": "radio.screen-off",
+    "state": "os-unsupported",
+    "reason": "No supported production panel-off integration on the tested old LG."
+  },
+  {
+    "id": "display.hide-system-apps",
+    "state": "os-unsupported",
+    "reason": "Uses an allowlisted shortcut snapshot; live installed/system-app classification is unavailable on the tested firmware."
+  },
+  {
+    "id": "display.bar-mode",
+    "state": "os-unsupported",
+    "reason": "The in-app prayer bar works; no Android-style global overlay or edge tab."
+  },
+  {
+    "id": "device.home",
+    "state": "os-unsupported",
+    "reason": "webOS does not expose supported system Home replacement for this app."
+  },
+  {
+    "id": "device.screensaver",
+    "state": "os-unsupported",
+    "reason": "No supported app-controlled system screensaver selection on the tested old LG."
+  },
+  {
+    "id": "device.remote",
+    "state": "os-unsupported",
+    "reason": "No supported global remote-key interception while this app is closed."
+  },
+  {
+    "id": "device.repair",
+    "state": "os-unsupported",
+    "reason": "Android accessibility recovery has no equivalent webOS service permission."
+  },
+  {
+    "id": "apps.uninstall",
+    "state": "os-unsupported",
+    "reason": "LG reserves app removal for its native app manager. The public Application Manager API supports launch and status."
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#111F1C",
+    "lapis-900": "#1A3029",
+    "lapis-800": "#244235",
+    "lapis-700": "#31513F",
+    "gold-400": "#D3DEA6",
+    "gold-200": "#F0F3CE",
+    "plaster-100": "#F6F4E7",
+    "mist-400": "#C2D0BA"
+  },
+  "background": "tea_hills",
+  "lighting": 18,
+  "surface": "soft"
+}

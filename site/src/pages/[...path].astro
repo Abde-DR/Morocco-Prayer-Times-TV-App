@@ -1,0 +1,29 @@
+---
+// Retain old preview bookmarks without shipping the demo.
+import Layout from '../layouts/Layout.astro';
+import { PAGES, href, type Page } from '../lib/site';
+import type { Lang } from '../lib/text';
+
+export function getStaticPaths() {
+  return PAGES.flatMap((page) =>
+    (['ar', 'en'] as Lang[]).map((lang) => {
+      const parts = [lang === 'en' ? 'en' : '', page.slug].filter(Boolean);
+      return { params: { path: parts.length ? parts.join('/') : undefined }, props: { page, lang } };
+    }),
+  );
+}
+
+interface Props { page: Page; lang: Lang }
+const { page, lang } = Astro.props;
+const destination = href('', lang) + '#tv';
+---
+{page.slug ? <html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={'0;url=' + destination} />
+    <link rel="canonical" href={new URL(href('', lang), Astro.site)} />
+    <title>{page.title[lang]}</title>
+  </head>
+  <body><a href={destination}>{lang === 'ar' ? 'ميقات على التلفاز' : 'Miqat on TV'}</a></body>
+</html> : <Layout lang={lang} page={page} />}

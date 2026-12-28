@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#071C22",
+    "lapis-900": "#0B2831",
+    "lapis-800": "#12333D",
+    "lapis-700": "#19424E",
+    "gold-400": "#A8E7CC",
+    "gold-200": "#D8F9E9",
+    "plaster-100": "#F0F9F3",
+    "mist-400": "#BAD4D5"
+  },
+  "background": "aurora_sky",
+  "lighting": 20,
+  "surface": "glass"
+}

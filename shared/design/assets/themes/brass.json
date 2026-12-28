@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#212018",
+    "lapis-900": "#302D21",
+    "lapis-800": "#45412D",
+    "lapis-700": "#565036",
+    "gold-400": "#DDC48D",
+    "gold-200": "#F1DDB0",
+    "plaster-100": "#F9F0D9",
+    "mist-400": "#CFC8AD"
+  },
+  "surface": "frame",
+  "background": "arabesque",
+  "lighting": 22
+}

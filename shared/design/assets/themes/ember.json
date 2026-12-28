@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#26120F",
+    "lapis-900": "#341D17",
+    "lapis-800": "#482A20",
+    "lapis-700": "#5E3A29",
+    "gold-400": "#EDBA88",
+    "gold-200": "#F8D9B5",
+    "plaster-100": "#FFF0DC",
+    "mist-400": "#D7B9A8"
+  },
+  "background": "dunes",
+  "lighting": 24
+}

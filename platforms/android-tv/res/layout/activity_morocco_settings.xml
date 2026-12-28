@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A3A2A"
+    android:focusableInTouchMode="true">
+
+    <!-- Top section: Section label and saved indicator -->
+    <LinearLayout
+        android:id="@+id/topSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="@dimen/design_default_margin">
+
+        <!-- Section label -->
+        <TextView
+            android:id="@+id/sectionLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="28sp"
+            android:textColor="#D4AF38"
+            android:textStyle="bold"
+            android:typeface="serif"/>
+
+        <!-- Saved indicator -->
+        <TextView
+            android:id="@+id/savedIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="✓ Saved"
+            android:textSize="18sp"
+            android:textColor="#D4AF38"
+            android visibility="gone"/>
+    </LinearLayout>
+
+    <!-- Sidebar navigation column (left side) -->
+    <LinearLayout
+        android:id="@+id/sideBar"
+        android:layout_width="@dimen/design_sidebar_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:orientation="vertical"
+        android:background="#2A5B43"/>
+
+    <!-- Main content area -->
+    <LinearLayout
+        android:id="@+id/contentArea"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="@dimen/design_default_margin"/>
+
+</FrameLayout>

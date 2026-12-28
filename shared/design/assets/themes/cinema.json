@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "colors": {
+    "lapis-950": "#0D1113",
+    "lapis-900": "#151D20",
+    "lapis-800": "#1E2A2E",
+    "lapis-700": "#2D3D41",
+    "gold-400": "#D4CEBC",
+    "gold-200": "#ECE6D5",
+    "plaster-100": "#F3F0E7",
+    "mist-400": "#A9BBBE"
+  },
+  "surface": "cinema",
+  "background": "solid",
+  "lighting": 0
+}

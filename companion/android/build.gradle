@@ -1,0 +1,114 @@
+plugins { id 'com.android.application' }
+
+def adhanSources = configurations.create('adhanSources') {
+    canBeConsumed = false
+    transitive = false
+}
+def generatedAdhan = layout.buildDirectory.dir('generated/adhan')
+def phoneMedia = layout.buildDirectory.dir('generated/phone-media')
+def stagePhoneMedia = tasks.register('stagePhoneMedia', Sync) {
+    from('../../shared/media') {
+        exclude 'announce/**'
+        into 'assets'
+    }
+    from('../../shared/media/announce') {
+        include '*.mp3'
+        into 'res/raw'
+    }
+    into phoneMedia
+}
+def unpackAdhan = tasks.register('unpackAdhanSources', Sync) {
+    from({ zipTree(adhanSources.singleFile) }) {
+        include '**/*.java'
+        exclude 'com/batoulapps/adhan/data/CalendarUtil.java'
+    }
+    into generatedAdhan
+}
+
+android {
+    namespace 'tv.miqat.companion'
+    buildFeatures { buildConfig true }
+    compileSdk 36
+    defaultConfig {
+        applicationId 'tv.miqat.companion'
+        minSdk 26
+        targetSdk 36
+        versionCode((providers.environmentVariable('MIQAT_RELEASE_CODE').getOrElse('') ?: '40').toInteger())
+        versionName(providers.environmentVariable('MIQAT_RELEASE_VERSION').getOrElse('') ?: '0.5.24')
+        testInstrumentationRunner 'tv.miqat.companion.CompanionCheck'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { warningsAsErrors = true }
+    // The in-app language choice must remain available offline.
+    bundle { language { enableSplit = false } }
+    packaging.resources.excludes += ['META-INF/versions/9/OSGI-INF/MANIFEST.MF']
+    sourceSets.androidTest.java.srcDir file('../android-shared/src/androidTest/java')
+    sourceSets.main {
+        java.srcDir layout.buildDirectory.dir('generated/shared-ui')
+        java.srcDir generatedAdhan
+        java.srcDir file('../../platforms/android-tv/src/main/java/com/batoulapps/adhan/data')
+        java.srcDir file('../android-shared/src/main/java')
+        assets.srcDir file('../android-shared/src/main/assets')
+        // Reuse the pinned astronomy notices alongside its existing shared source adapter.
+        assets.srcDir file('../../platforms/android-tv/src/main/assets')
+        assets.srcDir file('../protocol')
+        assets.srcDir layout.buildDirectory.dir('generated/companion')
+        assets.srcDir file('../../shared/design/assets')
+        assets.srcDir file('../../shared/design/phone')
+        assets.srcDir file('../../shared/core/assets')
+        assets.srcDir phoneMedia.map { it.dir('assets') }
+        res.srcDir file('../../shared/design/resources')
+        res.srcDir layout.buildDirectory.dir('generated/companion-res')
+        res.srcDir phoneMedia.map { it.dir('res') }
+    }
+}
+dependencies {
+    add(adhanSources.name, 'com.batoulapps.adhan:adhan:1.2.1:sources')
+    implementation project(':installer-runtime')
+    implementation 'androidx.core:core:1.13.0'
+    androidTestImplementation 'com.github.MuntashirAkon:libadb-android:3.1.1'
+    implementation 'tv.miqat:companion-core'
+    implementation 'tv.miqat:core'
+    implementation 'com.google.zxing:core:3.5.4'
+    implementation 'com.github.mwiede:jsch:2.28.8'
+}
+tasks.withType(JavaCompile).configureEach { dependsOn(unpackAdhan) }
+def phoneChoiceMigrationScripts = files('../../tools/android-phone-choice-migrations.mjs', '../../tools/android-phone-saved-choice-history.mjs')
+def phonePatternMasks = fileTree('../../platforms/android-tv/src/main/res/drawable-nodpi') { include 'bg_*.png' }
+def generateCompanion = tasks.register('generateCompanion', Exec) {
+    inputs.files(file('../generate.mjs'), file('../icons.mjs'), file('../contract.json'), file('../strings.json'), file('../protocol/lan.json'), file('../../tools/ui-contract.mjs'), file('../../tools/strings.mjs'), file('../../tools/ui-enforcement-android.mjs'))
+    inputs.files file('../../tools/tv-ui-profile.mjs'), file('../../tools/phone-ui-profile.mjs')
+    inputs.dir file('../../shared/data')
+    inputs.dir file('../../shared/design')
+    inputs.files phoneChoiceMigrationScripts
+    inputs.file file('../../shared/design/mihrab/tokens.json')
+    inputs.files file('../../platforms/android-tv/src/androidTest/assets/ui-gaps.json'), file('../../platforms/android-tv/src/androidTest/assets/ui-choice-gaps.json'), file('../../platforms/webos/ui-gaps.json'), file('../../platforms/webos/ui-choice-gaps.json')
+    inputs.files phonePatternMasks
+    outputs.dir layout.buildDirectory.dir('generated/companion/masks')
+    outputs.dir layout.buildDirectory.dir('generated/shared-ui')
+    outputs.file layout.buildDirectory.file('generated/companion/catalog.json')
+    outputs.file layout.buildDirectory.file('generated/companion/phone.json')
+    outputs.dir layout.buildDirectory.dir('generated/companion-res')
+    commandLine 'node', file('../generate.mjs')
+}
+def checkCompanionMedia = tasks.register('checkCompanionMedia', Exec) {
+    onlyIf { file('../../shared/media/adhan').isDirectory() }
+    commandLine 'node', file('../../tools/prepare-adhans.mjs'), '--check'
+}
+def checkSharedUiRows = tasks.register('checkSharedUiRows', Exec) {
+    inputs.files file('../../tools/AndroidUiRenderers.java'), file('../../companion/generate.mjs'), file('../../tools/ui-contract.mjs')
+    inputs.file file('../../tools/phone-ui-profile.mjs')
+    inputs.files phoneChoiceMigrationScripts
+    inputs.dir file('../../shared/data')
+    inputs.dir file('../../shared/design')
+    inputs.files phonePatternMasks
+    inputs.files fileTree('src/main/java/tv/miqat/companion') { include '*.java' }
+    commandLine 'node', file('../../companion/generate.mjs'), '--check-android-rows', 'phone'
+}
+tasks.named('preBuild') { dependsOn(checkSharedUiRows, generateCompanion, checkCompanionMedia, stagePhoneMedia) }
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += ['-Xlint:all,-classfile', '-Werror']
+}
