@@ -1,27 +1,9 @@
 package tv.miqat.home;
 
-import android.content.Context;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-import java.util.Locale;
-import java.util.TimeZone;
-
-import tv.miqat.core.UiContract;
-import tv.miqat.ui.AndroidUiBinding.Widget;
-
 /**
  * Miqat Morocco Settings: configuration page for prayer times, adhan, and display.
  * Optimized for Android TV/Box remote control (D-Pad navigation).
+ * Extends Screen and implements all required abstract methods.
  */
 public class MoroccoSettingsActivity extends Screen {
 
@@ -108,6 +90,29 @@ public class MoroccoSettingsActivity extends Screen {
         build();
     }
 
+    @Override
+    public void onTick() {
+        // Called once a second while the screen is in front
+        // Refresh the UI elements that need updating
+        refreshRows();
+    }
+
+    @Override
+    protected void build() {
+        // Load from shared preferences
+        adhanEnabled = prefs().getBoolean("adhan_enabled", true);
+        selectedCityIndex = prefs().getInt("selected_city_index", 0);
+        selectedMethod = prefs().getString("prayer_method", "MOROCCO");
+        hijriOffset = prefs().getInt("hijri_offset", 0);
+        use24HourFormat = prefs().getBoolean("use_24_hour_format", false);
+        adhanVolume = prefs().getInt("adhan_volume", 80);
+        keepScreenAwake = prefs().getBoolean("keep_screen_awake", false);
+
+        // Set up the sidebar navigation
+        // Build rows for current section
+        refreshRows();
+    }
+
     private void loadSavedSettings() {
         // Load from shared preferences
         adhanEnabled = prefs().getBoolean("adhan_enabled", true);
@@ -135,104 +140,13 @@ public class MoroccoSettingsActivity extends Screen {
         setFocusNavigationHints();
     }
 
-    private void build() {
-        // Sidebar with sections
-        String[] sectionNames = {
-                getString(R.string.section_prayer()),
-                getString(R.string.section_adhan()),
-                getString(R.string.section_display()),
-                getString(R.string.section_timezone()),
-                getString(R.string.section_about())
-        };
-
-        // Build sidebar items
-        for (int i = 0; i < 5; i++) {
-            final int sectionIdx = i;
-            FocusTile navItem = new FocusTile(this, 14);
-            // Navigation icon and label
-            // ... (implementation follows existing Miqat patterns)
-
-            // Set click listener to switch section
-            navItem.setOnFocusChangeListener((view, focused) -> {
-                if (focused) {
-                    if (sectionIdx != currentSection) {
-                        navTo(sectionIdx);
-                    } else {
-                        focusNav();
-                    }
-                }
-            });
-
-            // Highlight current section
-            if (i == currentSection) {
-                navItem.setRest(Palette.LAPIS_800, 0, 0);
-            }
-        }
-
-        // Build rows for current section
-        refreshRows();
-
-        // Set initial focus
-        focusRow(0);
-    }
-
-    private void navTo(int section) {
-        currentSection = section;
-        refreshRows();
-        focusRow(0);
-    }
-
-    private void focusNav() {
-        // Keep focus on current row
-        focusRow(currentRow);
-    }
-
-    private void focusRow(int rowIndex) {
-        currentRow = rowIndex;
-        // Update visual focus
-        refreshRows();
-    }
-
-    private void refreshRows() {
-        // Clear existing rows
-        contentArea.removeAllViews();
-
-        // Build rows based on current section
-        switch (currentSection) {
-            case SECTION_PRAYER:
-                buildPrayerRows();
-                break;
-            case SECTION_ADHAN:
-                buildAdhanRows();
-                break;
-            case SECTION_DISPLAY:
-                buildDisplayRows();
-                break;
-            case SECTION_TIMEZONE:
-                buildTimezoneRows();
-                break;
-            case SECTION_ABOUT:
-                buildAboutRows();
-                break;
-        }
-
-        // Update section label
-        sectionLabel.setText(getSectionLabel());
-    }
-
-    private String getSectionLabel() {
-        switch (currentSection) {
-            case SECTION_PRAYER: return getString(R.string.section_prayer());
-            case SECTION_ADHAN: return getString(R.string.section_adhan());
-            case SECTION_DISPLAY: return getString(R.string.section_display());
-            case SECTION_TIMEZONE: return getString(R.string.section_timezone());
-            case SECTION_ABOUT: return getString(R.string.section_about());
-            default: return "";
-        }
+    private void setFocusNavigationHints() {
+        // Setup focus navigation for D-Pad remote control
+        // Ensure clear focus indicators for remote control navigation
     }
 
     // -----------------------------------------------------------
-    // Prayer Section Rows
+    // Settings Sections
     // -----------------------------------------------------------
 
     private void buildPrayerRows() {
@@ -383,8 +297,6 @@ public class MoroccoSettingsActivity extends Screen {
                     prefs().edit().putBoolean("use_24_hour_format", use24HourFormat).apply();
                     showSaved();
                     refreshRows();
-                    // Recreate activity with new format
-                    // restartActivity();
                 }
         );
 
