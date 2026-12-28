@@ -150,7 +150,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="bottom|right"
                 android:background="@drawable/shape_prayer_indicator"
-                android visibility="gone"/>
+                android:visibility="gone"/>
         </FrameLayout>
 
         <!-- Prayer Dhuhr Card -->
@@ -195,7 +195,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="bottom|right"
                 android:background="@drawable/shape_prayer_indicator"
-                android visibility="gone"/>
+                android:visibility="gone"/>
         </FrameLayout>
 
         <!-- Prayer Asr Card -->
@@ -240,7 +240,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="bottom|right"
                 android:background="@drawable/shape_prayer_indicator"
-                android visibility="gone"/>
+                android:visibility="gone"/>
         </FrameLayout>
 
         <!-- Prayer Maghrib Card -->
@@ -285,7 +285,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="bottom|right"
                 android:background="@drawable/shape_prayer_indicator"
-                android visibility="gone"/>
+                android:visibility="gone"/>
         </FrameLayout>
 
         <!-- Prayer Isha Card -->
@@ -330,7 +330,7 @@
                 android:layout_height="30dp"
                 android:layout_gravity="bottom|right"
                 android:background="@drawable/shape_prayer_indicator"
-                android visibility="gone"/>
+                android:visibility="gone"/>
         </FrameLayout>
     </LinearLayout>
 

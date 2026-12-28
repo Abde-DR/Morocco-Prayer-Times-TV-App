@@ -1,5 +1,16 @@
 package tv.miqat.home;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
 /**
  * Miqat Morocco Settings: simple configuration page for prayer times, adhan, and display.
  * Extends Screen and implements all required abstract methods.
@@ -27,7 +38,6 @@ public class MoroccoSettingsActivity extends Screen {
     private LinearLayout contentArea;
 
     // Prayer durations (Iqama after Adhan) in minutes
-    // These are configurable per prayer, defaults shown
     private static final int[] DEFAULT_IQAMA_DURATIONS = {20, 15, 15, 5, 15}; // Fajr, Dhuhr, Asr, Maghrib, Isha
 
     // Adhan toggle state
@@ -51,19 +61,19 @@ public class MoroccoSettingsActivity extends Screen {
     // Screen timeout setting
     private boolean keepScreenAwake = false;
 
-    // Prayer method options (Arabic labels)
+    // Prayer method options
     private static final String[] PRAYER_METHODS = {
-            "MOROCCO",        // وزارة الأوقاف المغربية (Default)
-            "UMM_AL_QURA",    // العقيدة القرآنية
-            "MUSLIM_WORLD_LEAGUE", // مجمع اللغة الإسلامية العالمية
-            "KARACHI",        //.Kr
-            "DUBAI",          // دبي
-            "KUWAIT",         // الكويت
-            "QATAR",          // قطر
-            "EGYPTIAN"        // المصري
+            "MOROCCO",
+            "UMM_AL_QURA",
+            "MUSLIM_WORLD_LEAGUE",
+            "KARACHI",
+            "DUBAI",
+            "KUWAIT",
+            "QATAR",
+            "EGYPTIAN"
     };
 
-    // IQAMA duration options in minutes
+    // Iqama duration options in minutes
     private static final int[] IQAMA_DURATIONS = {5, 10, 15, 20, 30, 0};
 
     // Adhan voice options
@@ -75,44 +85,33 @@ public class MoroccoSettingsActivity extends Screen {
 
     // 9 Moroccan cities with Arabic names
     private static final String[] MOROCCAN_CITIES = {
-            "الرباط",       // Rabat
-            "الدار البيضاء", // Casablanca
-            "مراكش",       // Marrakesh
-            "فاس",          // Fes
-            "طنجة",        // Tangier
-            "أكادير",       // Agadir
-            "مكناس",        // Meknes
-            "وجدة",         // Oujda
-            "تطوان"         // Tetouan
+            "الرباط",
+            "الدار البيضاء",
+            "مراكش",
+            "فاس",
+            "طنجة",
+            "أكادير",
+            "مكناس",
+            "وجدة",
+            "تطوان"
     };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Load saved settings
-        loadSavedSettings();
-
-        // Build the settings screen programmatically
+        loadSharedPreferences();
         build();
     }
 
     @Override
     public void onTick() {
-        // Called once a second while the screen is in front
-        // Refresh the UI elements that need updating
         refreshUI();
     }
 
     @Override
-    protected void build() {
-        // Initialize UI components
+    void build() {
         initUI();
-
-        // Load saved preferences
         loadSharedPreferences();
-
-        // Set up focus navigation
         setupFocusNavigation();
     }
 
@@ -121,31 +120,36 @@ public class MoroccoSettingsActivity extends Screen {
     // -----------------------------------------------------------
 
     private void initUI() {
-        // Initialize section label
         sectionLabel = new TextView(this);
         sectionLabel.setTextSize(28);
         sectionLabel.setTextColor(Color.parseColor("#D4AF38"));
-        sectionLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        sectionLabel.setTypeface(null, Typeface.BOLD);
         sectionLabel.setSingleLine(true);
 
-        // Initialize saved indicator
         savedIndicator = new TextView(this);
         savedIndicator.setText("✓ Saved");
         savedIndicator.setTextSize(18);
         savedIndicator.setTextColor(Color.parseColor("#D4AF38"));
-        savedIndicator.setVisibility(android.view.View.GONE);
+        savedIndicator.setVisibility(View.GONE);
 
-        // Initialize side bar
         sideBar = new LinearLayout(this);
         sideBar.setOrientation(LinearLayout.VERTICAL);
         sideBar.setBackgroundColor(Color.parseColor("#2A5B43"));
         sideBar.setPadding(16, 0, 16, 0);
 
-        // Initialize content area
         contentArea = new LinearLayout(this);
         contentArea.setOrientation(LinearLayout.VERTICAL);
         contentArea.setPadding(16, 16, 16, 16);
         contentArea.setBackgroundColor(Color.parseColor("#1A3A2A"));
+        contentArea.addView(sectionLabel);
+        contentArea.addView(savedIndicator);
+
+        LinearLayout container = new LinearLayout(this);
+        container.setOrientation(LinearLayout.HORIZONTAL);
+        container.setBackgroundColor(Color.parseColor("#1A3A2A"));
+        container.addView(sideBar, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+        container.addView(contentArea, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 3f));
+        setContentView(container);
     }
 
     // -----------------------------------------------------------
@@ -153,84 +157,50 @@ public class MoroccoSettingsActivity extends Screen {
     // -----------------------------------------------------------
 
     private void loadSharedPreferences() {
-        // Load from shared preferences
         SharedPreferences prefs = getSharedPreferences("miqat_settings", Activity.MODE_PRIVATE);
-
-        // Load adhan setting
         adhanEnabled = prefs.getBoolean("adhan_enabled", true);
-
-        // Load selected city index (0-8)
         selectedCityIndex = prefs.getInt("selected_city_index", 0);
-
-        // Load prayer method
         selectedMethod = prefs.getString("prayer_method", "MOROCCO");
-
-        // Load hijri offset
         hijriOffset = prefs.getInt("hijri_offset", 0);
-
-        // Load 12/24 hour format
         use24HourFormat = prefs.getBoolean("use_24_hour_format", false);
-
-        // Load adhan volume
         adhanVolume = prefs.getInt("adhan_volume", 80);
-
-        // Load screen timeout setting
         keepScreenAwake = prefs.getBoolean("keep_screen_awake", false);
-
-        // Refresh UI with loaded values
         refreshUI();
     }
 
-    // -----------------------------------------------------------
-    // Focus Navigation
-    // -----------------------------------------------------------
-
     private void setupFocusNavigation() {
-        // Ensure clear focus indicators for remote control navigation
-        // Setup D-Pad up/down/left/right navigation between sections
+        // Focus indicators handled via D-Pad key events
     }
-
-    // -----------------------------------------------------------
-    // Settings Sections
-    // -----------------------------------------------------------
 
     private void refreshUI() {
-        // Update section label with current section name
         String[] sectionNames = {"صلوات", "أذان", "عرض", "توقيت", "حول"};
-        if (sectionLabel != null) {
+        if (sectionLabel != null && currentSection >= 0 && currentSection < sectionNames.length) {
             sectionLabel.setText(sectionNames[currentSection]);
         }
-
-        // Refresh any other UI elements that need updating
-        // This method is called from onTick() and after preference changes
     }
 
-    // -----------------------------------------------------------
-    // Settings: Prayer Section
-    // -----------------------------------------------------------
-
-    // Returns the city name for the selected index
     private String getSelectedCityName() {
         if (selectedCityIndex >= 0 && selectedCityIndex < MOROCCAN_CITIES.length) {
             return MOROCCAN_CITIES[selectedCityIndex];
         }
-        return MOROCCAN_CITIES[0]; // Default to Rabat
+        return MOROCCAN_CITIES[0];
     }
 
-    // Returns the method name for the selected index
     private String getMethodName(int index) {
         if (index >= 0 && index < PRAYER_METHODS.length) {
             return PRAYER_METHODS[index];
         }
-        return PRAYER_METHODS[0]; // Default to MOROCCO
+        return PRAYER_METHODS[0];
     }
 
-    // Returns the iqama duration for the selected index
     private int getIqamaDuration(int index) {
         if (index >= 0 && index < IQAMA_DURATIONS.length) {
             return IQAMA_DURATIONS[index];
         }
-        return DEFAULT_IQAMA_DURATIONS[index]; // Default
+        if (index >= 0 && index < DEFAULT_IQAMA_DURATIONS.length) {
+            return DEFAULT_IQAMA_DURATIONS[index];
+        }
+        return DEFAULT_IQAMA_DURATIONS[0];
     }
 
     // -----------------------------------------------------------
@@ -238,28 +208,19 @@ public class MoroccoSettingsActivity extends Screen {
     // -----------------------------------------------------------
 
     @Override
-    public void onTick() {
-        // Called once a second while the screen is in front
-        refreshUI();
-    }
-
-    @Override
     protected void onResume() {
         super.onResume();
-        // Refresh UI when returning to foreground
         refreshUI();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        // Save any pending changes
     }
 
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
-            // Return to home or previous screen
             Intent mainIntent = new Intent(Intent.ACTION_MAIN);
             mainIntent.addCategory(Intent.CATEGORY_HOME);
             mainIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -267,11 +228,9 @@ public class MoroccoSettingsActivity extends Screen {
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER) {
-            // Select/activate row
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
-            // Navigate left (within row or to previous section)
             if (currentRow > 0) {
                 currentRow--;
                 refreshUI();
@@ -282,7 +241,6 @@ public class MoroccoSettingsActivity extends Screen {
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
-            // Navigate right
             if (currentSection < 4) {
                 currentSection++;
                 refreshUI();
@@ -290,7 +248,6 @@ public class MoroccoSettingsActivity extends Screen {
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_UP) {
-            // Navigate up (within column)
             if (currentSection > 0) {
                 currentSection--;
                 refreshUI();
@@ -298,7 +255,6 @@ public class MoroccoSettingsActivity extends Screen {
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_DOWN) {
-            // Navigate down
             if (currentSection < 4) {
                 currentSection++;
                 refreshUI();
@@ -308,7 +264,6 @@ public class MoroccoSettingsActivity extends Screen {
         return super.onKeyDown(keyCode, event);
     }
 
-    // Keep the compiler happy - empty override for onStop
     @Override
     protected void onStop() {
         super.onStop();

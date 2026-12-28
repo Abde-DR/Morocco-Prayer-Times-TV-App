@@ -97,6 +97,11 @@ public class MoroccoPrayerTimes extends Screen {
     }
 
     // Build the UI programmatically
+    @Override
+    void build() {
+        buildUI();
+    }
+
     private void buildUI() {
         // Set content view - use the XML layout
         setContentView(R.layout.activity_morocco_prayer_times);
@@ -106,6 +111,12 @@ public class MoroccoPrayerTimes extends Screen {
     }
 
     private void initializeViews() {
+        clockTextView = findViewById(R.id.clockTextView);
+        cityTextView = findViewById(R.id.cityTextView);
+        dateTextView = findViewById(R.id.gregorianDate);
+        upcomingPrayerTextView = findViewById(R.id.upcomingPrayerTextView);
+        countdownTextView = findViewById(R.id.countdownTextView);
+
         // Initialize prayer views from XML layout
         prayerViews[0] = findViewById(R.id.prayerFajrView);
         prayerViews[1] = findViewById(R.id.prayerDhuhrView);
@@ -185,11 +196,35 @@ public class MoroccoPrayerTimes extends Screen {
         updateCountdown();
     }
 
+    // Update upcoming prayer label
+    private void updateUpcomingPrayer() {
+        if (prayerDay == null) return;
+        int upcoming = prayerDay.upcomingIndex;
+        if (upcoming < 0 || upcoming >= PRAYER_NAMES.length) upcoming = 0;
+        if (upcomingPrayerTextView != null) {
+            upcomingPrayerTextView.setText("الصلاة القادمة: " + getPrayerName(upcoming));
+        }
+        for (int i = 0; i < prayerIndicators.length; i++) {
+            if (prayerIndicators[i] != null) {
+                prayerIndicators[i].setVisibility(i == upcoming ? View.VISIBLE : View.GONE);
+            }
+        }
+    }
+
+    // Update countdown timer
+    private void updateCountdown() {
+        if (prayerDay == null || countdownTextView == null || prayerDay.upcomingTime == null) return;
+        long left = secondsUntil(prayerDay.upcomingTime, new Date());
+        countdownTextView.setText(duration(left, true));
+    }
+
     // Get current time string
     private String getCurrentTime() {
-        Date now = new Date();
-        return String.format("%02d:%02d:%02d",
-                now.getHours(), now.getMinutes(), now.getSeconds());
+        Calendar calendar = Calendar.getInstance();
+        return String.format(Locale.US, "%02d:%02d:%02d",
+                calendar.get(Calendar.HOUR_OF_DAY),
+                calendar.get(Calendar.MINUTE),
+                calendar.get(Calendar.SECOND));
     }
 
     // Get current date string
@@ -268,12 +303,6 @@ public class MoroccoPrayerTimes extends Screen {
     }
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        buildUI();
-    }
-
-    @Override
     public void onTick() {
         // Called once a second while the screen is in front
         if (prayerDay != null) {
@@ -324,8 +353,4 @@ public class MoroccoPrayerTimes extends Screen {
         return "00:00";
     }
 
-    // Get prayer name
-    private String getPrayerName(int index) {
-        return getPrayerName(index);
-    }
 }
