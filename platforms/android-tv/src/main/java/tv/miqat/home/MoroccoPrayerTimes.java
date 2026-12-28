@@ -339,7 +339,7 @@ public class MoroccoPrayerTimes extends Screen {
 
     private void showAdhanNotification(int prayerIndex) {
         // Show notification that prayer time has entered
-        String prayerName = getString(getAdhan prayerIndex string resource);
+        String prayerName = getUpcomingPrayerName(prayerIndex);
         // This would use the Android notification system
         // For now, just log it
         Log.d(TAG, "Adhan time for prayer: " + prayerName);
