@@ -1,21 +1,5 @@
 package tv.miqat.home;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.Color;
-import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.util.Log;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-import java.util.Locale;
-
 /**
  * Miqat Morocco Settings: simple configuration page for prayer times, adhan, and display.
  * Extends Screen and implements all required abstract methods.
@@ -72,7 +56,7 @@ public class MoroccoSettingsActivity extends Screen {
             "MOROCCO",        // وزارة الأوقاف المغربية (Default)
             "UMM_AL_QURA",    // العقيدة القرآنية
             "MUSLIM_WORLD_LEAGUE", // مجمع اللغة الإسلامية العالمية
-            "KARACHI",        // کرाची
+            "KARACHI",        //.Kr
             "DUBAI",          // دبي
             "KUWAIT",         // الكويت
             "QATAR",          // قطر
@@ -256,7 +240,6 @@ public class MoroccoSettingsActivity extends Screen {
     @Override
     public void onTick() {
         // Called once a second while the screen is in front
-        // Refresh the UI elements that need updating
         refreshUI();
     }
 
@@ -284,7 +267,7 @@ public class MoroccoSettingsActivity extends Screen {
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_CENTER || keyCode == KeyEvent.KEYCODE_ENTER) {
-            // Select/activate current row - could navigate to details or save
+            // Select/activate row
             return true;
         }
         if (keyCode == KeyEvent.KEYCODE_DPAD_LEFT) {
