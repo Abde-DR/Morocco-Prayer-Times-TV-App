@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/design_default_margin"
+    android:background="#1A3A2A"
+    android:focusableInTouchMode="true"
+    android:clipToPadding="false">
+
+    <!-- Top section: Clock and date -->
+    <LinearLayout
+        android:id="@+id/topSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="@dimen/design_top_margin">
+
+        <!-- Large digital clock in center -->
+        <TextView
+            android:id="@+id/clockTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="72sp"
+            android:textColor="#D4AF38"
+            android:textStyle="bold"
+            android:typeface="serif"
+            android:text="00:00:00"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:background="#D4AF38"/>
+
+        <!-- City and date info -->
+        <LinearLayout
+            android:id="@+id/dateSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:baselineAligned="false">
+
+            <!-- City name (Arabic) -->
+            <TextView
+                android:id="@+id/cityTextView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="24sp"
+                android:textColor="#D4AF38"
+                android:textStyle="bold"
+                android:typeface="serif"
+                android:gravity="center"
+                android:layout_marginEnd="8dp"/>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="20dp"
+                android:background="#D4AF38"/>
+
+            <!-- Gregorian date -->
+            <TextView
+                android:id="@+id/gregorianDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="20sp"
+                android:textColor="#D4AF38"
+                android:textStyle="normal"
+                android:typeface="serif"
+                android:gravity="center"/>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="1dp"
+                android:layout_height="20dp"
+                android:background="#D4AF38"/>
+
+            <!-- Hijri date -->
+            <TextView
+                android:id="@+id/hijriDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="20sp"
+                android:textColor="#D4AF38"
+                android:textStyle="normal"
+                android:typeface="serif"
+                android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Prayer cards section - horizontal 16:9 grid -->
+    <LinearLayout
+        android:id="@+id/prayerCardsSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginVertical="16dp">
+
+        <!-- Prayer Fajr Card -->
+        <FrameLayout
+            android:id="@+id/prayerFajrView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/shape_prayer_normal"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/prayerFajrName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+
+                <TextView
+                    android:id="@+id/prayerFajrTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="36sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+            </LinearLayout>
+
+            <!-- Indicator for upcoming prayer -->
+            <View
+                android:id="@+id/prayerFajrIndicator"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|right"
+                android:background="@drawable/shape_prayer_indicator"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Prayer Dhuhr Card -->
+        <FrameLayout
+            android:id="@+id/prayerDhuhrView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/shape_prayer_normal"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/prayerDhuhrName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+
+                <TextView
+                    android:id="@+id/prayerDhuhrTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="36sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/prayerDhuhrIndicator"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|right"
+                android:background="@drawable/shape_prayer_indicator"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Prayer Asr Card -->
+        <FrameLayout
+            android:id="@+id/prayerAsrView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/shape_prayer_normal"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/prayerAsrName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+
+                <TextView
+                    android:id="@+id/prayerAsrTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="36sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/prayerAsrIndicator"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|right"
+                android:background="@drawable/shape_prayer_indicator"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Prayer Maghrib Card -->
+        <FrameLayout
+            android:id="@+id/prayerMaghribView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/shape_prayer_normal"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/prayerMaghribName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+
+                <TextView
+                    android:id="@+id/prayerMaghribTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="36sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/prayerMaghribIndicator"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|right"
+                android:background="@drawable/shape_prayer_indicator"
+                android:visibility="gone"/>
+        </FrameLayout>
+
+        <!-- Prayer Isha Card -->
+        <FrameLayout
+            android:id="@+id/prayerIshaView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:background="@drawable/shape_prayer_normal"
+            android:foreground="?attr/selectableItemBackground">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="8dp">
+
+                <TextView
+                    android:id="@+id/prayerIshaName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="18sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+
+                <TextView
+                    android:id="@+id/prayerIshaTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="36sp"
+                    android:textColor="#D4AF38"
+                    android:textStyle="bold"
+                    android:typeface="serif"/>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/prayerIshaIndicator"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="bottom|right"
+                android:background="@drawable/shape_prayer_indicator"
+                android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- Countdown and upcoming prayer -->
+    <LinearLayout
+        android:id="@+id/countdownSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="24dp">
+
+        <!-- Upcoming prayer -->
+        <TextView
+            android:id="@+id/upcomingPrayerTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textColor="#D4AF38"
+            android:textStyle="bold"
+            android:typeface="serif"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Countdown timer -->
+        <TextView
+            android:id="@+id/countdownTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="48sp"
+            android:textColor="#D4AF38"
+            android:textStyle="bold"
+            android:typeface="serif"
+            android:text="00:00:00"/>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"
+            android:background="#D4AF38"/>
+    </LinearLayout>
+
+</FrameLayout>
