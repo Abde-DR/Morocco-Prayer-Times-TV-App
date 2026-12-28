@@ -59,8 +59,7 @@ public class MoroccoPrayerTimes extends Screen {
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     // Countdown settings
-    private static final int[] ADHAN_DURATIONS = {20 * 60, 15 * 60, 15 * 60, 5 * 60, 15 * 60}; // Fajr, Dhuhr, Asr, Maghrib, Isha in seconds
-    private int[] remainingDurations = {20 * 60, 15 * 60, 15 * 60, 5 * 60, 15 * 60};
+    private static final int[] remainingDurations = {20 * 60, 15 * 60, 15 * 60, 5 * 60, 15 * 60};
 
     // Prayer city indices (0-8 for the 9 Moroccan cities)
     private static final int[] MOROCCAN_CITY_INDICES = {0, 1, 2, 3, 4, 5, 6, 7, 8};
