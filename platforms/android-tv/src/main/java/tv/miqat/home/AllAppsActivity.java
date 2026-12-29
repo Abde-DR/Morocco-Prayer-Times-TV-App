@@ -380,10 +380,8 @@ public class AllAppsActivity extends Screen {
         menuActions.clear();
         int at = favs.indexOf(pkg);
         if (at >= 0) {
-            if (favs.size() > 4) {
-                menuActions.add(new MenuAction("favourites.remove", t.removeFavourite(),
-                    () -> { List<String> f = new ArrayList<>(favs); f.remove(pkg); Apps.saveFavourites(this, f); focusPkg = pkg; build(); }));
-            }
+            menuActions.add(new MenuAction("favourites.remove", t.removeFavourite(),
+                () -> { List<String> f = new ArrayList<>(favs); f.remove(pkg); Apps.saveFavourites(this, f); focusPkg = pkg; build(); }));
             if (at > 0) menuActions.add(new MenuAction("favourites.move-earlier", t.moveEarlier(), () -> swapFav(at, at - 1, pkg)));
             if (at < favs.size() - 1) menuActions.add(new MenuAction("favourites.move-later", t.moveLater(), () -> swapFav(at, at + 1, pkg)));
         } else {

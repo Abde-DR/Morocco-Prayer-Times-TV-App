@@ -30,9 +30,7 @@ final class Apps {
 
     static final int FAVOURITE_SLOTS = FavouriteChoice.MAX;
 
-    private static final String[] DEFAULT_FAVOURITES = {
-        "com.google.android.youtube.tv", "net.mbc.shahidTV", "dev.ctv.tv", "com.tcl.browser",
-        "com.android.vending", "com.google.android.youtube.tvmusic"};
+    private static final String[] DEFAULT_FAVOURITES = {};
     /** Never listed: this launcher, the previous one, and the TV's own input/Live TV plumbing. */
     private static final Set<String> HIDDEN = new HashSet<>(Arrays.asList(
         "tv.miqat.home", "com.gathin.tvhome", "com.tcl.suspension", "com.tcl.tv"));
