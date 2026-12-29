@@ -1,5 +1,7 @@
 package tv.miqat.home;
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -8,9 +10,12 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -22,7 +27,8 @@ import java.util.Random;
  * - Top bar: online status dot, centered mosque/city title, 3-line Menu button (☰)
  * - Hero row: Chourouk (left), big HH:MM:SS clock + date + countdown pill (center), Jumu'a (right)
  * - Bottom prayer row: 5 equal cards (Fajr, Dhohr, Asr, Maghrib, Isha) with Iqama offsets (+20, etc.)
- * - Footer bar: association / mosque name
+ * - Footer bar: continuous scrolling Arabic Hadith & Adhkar ticker (no focus required)
+ * - Post-prayer Adhkar overlay card: rotates through authentic adhkar every 15 seconds
  *
  * Pure Android SDK (no AppCompat), Java 17 compatible.
  */
@@ -37,8 +43,32 @@ public final class MosqueBoardView extends FrameLayout {
     private static final int COLOR_CLOCK_CARD = Color.parseColor("#160B2B");
     private static final int COLOR_FOOTER = Color.parseColor("#3B1B4E");
     private static final int COLOR_ONLINE = Color.parseColor("#2EE59D");
+    private static final int COLOR_GOLD = Color.parseColor("#F5D07A");
     private static final int COLOR_TEXT_MAIN = Color.WHITE;
     private static final int COLOR_TEXT_DIM = Color.parseColor("#9B93B0");
+
+    private static final long DEFAULT_TICKER_DURATION_MS = 45_000L;
+    private static final long DEFAULT_ADHKAR_INTERVAL_MS = 15_000L;
+
+    private static final String[] DEFAULT_TICKER_ITEMS = {
+        "قال رسول الله ﷺ: «مَن صلَّى البردَينِ دخلَ الجنَّةَ» (متفق عليه)",
+        "قال رسول الله ﷺ: «الطُّهورُ شَطْرُ الإيمانِ، والحمدُ للهِ تملأُ الميزانَ» (رواه مسلم)",
+        "قال رسول الله ﷺ: «كَلِمَتانِ خَفِيفَتانِ على اللِّسانِ، ثَقِيلَتانِ في المِيزانِ: سُبْحانَ اللَّهِ وبِحَمْدِهِ، سُبْحانَ اللَّهِ العَظِيمِ» (متفق عليه)",
+        "قال رسول الله ﷺ: «الدُّعاءُ لا يُرَدُّ بينَ الأذانِ والإقامةِ» (رواه أبو داود والترمذي)",
+        "قال رسول الله ﷺ: «أَقْرَبُ ما يكونُ العبدُ من ربِّهِ وهو ساجدٌ، فأكثرُوا الدُّعاءَ» (رواه مسلم)",
+        "قال رسول الله ﷺ: «خَيْرُكم مَن تعلَّمَ القرآنَ وعلَّمَهُ» (رواه البخاري)"
+    };
+
+    private static final String[][] DEFAULT_POST_PRAYER_ADHKAR = {
+        {"أذكار بعد الصلاة", "أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ، أَسْتَغْفِرُ اللهَ"},
+        {"أذكار بعد الصلاة", "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ"},
+        {"أذكار بعد الصلاة", "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ"},
+        {"أذكار بعد الصلاة", "سُبْحَانَ اللهِ (٣٣ مرّة) • الْحَمْدُ لِلَّهِ (٣٣ مرّة) • اللهُ أَكْبَرُ (٣٣ مرّة)"},
+        {"أذكار بعد الصلاة", "لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ"},
+        {"آية الكرسي", "﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ...﴾"},
+        {"المعوذات", "قراءة سورة الإخلاص، وسورة الفلق، وسورة الناس (مرة بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب)"},
+        {"أذكار بعد الصلاة", "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"}
+    };
 
     private final TextView titleView;
     private final TextView statusTextView;
@@ -49,13 +79,43 @@ public final class MosqueBoardView extends FrameLayout {
     private final TextView countdownView;
     private final TextView chouroukTimeView;
     private final TextView jumuahTimeView;
-    private final TextView footerTextView;
+    private final FrameLayout footerContainer;
+    private final TextView tickerTextView;
     private final View menuButton;
 
     private final LinearLayout[] prayerCards = new LinearLayout[5];
     private final TextView[] prayerNames = new TextView[5];
     private final TextView[] prayerTimes = new TextView[5];
     private final TextView[] prayerIqamas = new TextView[5];
+
+    // Scrolling ticker state
+    private ObjectAnimator tickerAnimator;
+    private boolean tickerEnabled = true;
+    private long tickerDurationMs = DEFAULT_TICKER_DURATION_MS;
+    private String[] tickerItems = DEFAULT_TICKER_ITEMS;
+
+    // Post-prayer Adhkar overlay state
+    private final LinearLayout adhkarOverlay;
+    private final TextView adhkarTitleView;
+    private final TextView adhkarBodyView;
+    private final TextView adhkarCounterView;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private String[][] adhkarItems = DEFAULT_POST_PRAYER_ADHKAR;
+    private int adhkarIndex = 0;
+    private long adhkarIntervalMs = DEFAULT_ADHKAR_INTERVAL_MS;
+    private boolean adhkarActive = false;
+
+    private final Runnable rotateAdhkarTask = new Runnable() {
+        @Override
+        public void run() {
+            if (!adhkarActive || adhkarItems.length == 0) return;
+            adhkarIndex = (adhkarIndex + 1) % adhkarItems.length;
+            showCurrentAdhkar();
+            handler.postDelayed(this, adhkarIntervalMs);
+        }
+    };
+
+    private final Runnable stopAdhkarTask = this::stopAdhkarMode;
 
     public MosqueBoardView(Context context, Runnable onMenuClick) {
         super(context);
@@ -214,18 +274,53 @@ public final class MosqueBoardView extends FrameLayout {
             prayerIqamas[i] = iqamaTv;
         }
 
-        // 4. Footer bar
-        FrameLayout footer = new FrameLayout(context);
-        footer.setBackgroundColor(COLOR_FOOTER);
-        footer.setPadding(padH, dp(12), padH, dp(12));
-        root.addView(footer, new LinearLayout.LayoutParams(
+        // 4. Footer bar with continuous scrolling Hadith & Adhkar ticker
+        footerContainer = new FrameLayout(context);
+        footerContainer.setBackgroundColor(COLOR_FOOTER);
+        footerContainer.setClipChildren(true);
+        footerContainer.setPadding(0, dp(12), 0, dp(12));
+        root.addView(footerContainer, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        footerTextView = makeText(context, 15, COLOR_TEXT_MAIN, true);
-        footerTextView.setText("توقيت وزارة الأوقاف والشؤون الإسلامية");
-        footerTextView.setGravity(Gravity.CENTER);
-        footer.addView(footerTextView, new FrameLayout.LayoutParams(
-                LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER));
+        tickerTextView = makeText(context, 17, COLOR_GOLD, true);
+        tickerTextView.setSingleLine(true);
+        tickerTextView.setMaxLines(1);
+        tickerTextView.setTextDirection(View.TEXT_DIRECTION_RTL);
+        tickerTextView.setText(buildTickerLine(tickerItems));
+        footerContainer.addView(tickerTextView, new FrameLayout.LayoutParams(
+                LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL | Gravity.START));
+
+        footerContainer.post(this::restartTicker);
+
+        // 5. Post-prayer Adhkar overlay (hidden until startAdhkarMode() is called)
+        adhkarOverlay = new LinearLayout(context);
+        adhkarOverlay.setOrientation(LinearLayout.VERTICAL);
+        adhkarOverlay.setGravity(Gravity.CENTER);
+        adhkarOverlay.setPadding(dp(44), dp(32), dp(44), dp(32));
+        adhkarOverlay.setBackground(roundRect(Color.parseColor("#EC160B2B"), dp(24), COLOR_GOLD, dp(2)));
+        adhkarOverlay.setVisibility(View.GONE);
+
+        adhkarTitleView = makeText(context, 24, COLOR_GOLD, true);
+        adhkarTitleView.setGravity(Gravity.CENTER);
+        adhkarTitleView.setPadding(0, 0, 0, dp(18));
+
+        adhkarBodyView = makeText(context, 30, COLOR_TEXT_MAIN, true);
+        adhkarBodyView.setGravity(Gravity.CENTER);
+        adhkarBodyView.setLineSpacing(dp(8), 1.15f);
+        adhkarBodyView.setTextDirection(View.TEXT_DIRECTION_RTL);
+
+        adhkarCounterView = makeText(context, 15, COLOR_TEXT_DIM, false);
+        adhkarCounterView.setGravity(Gravity.CENTER);
+        adhkarCounterView.setPadding(0, dp(20), 0, 0);
+
+        adhkarOverlay.addView(adhkarTitleView);
+        adhkarOverlay.addView(adhkarBodyView);
+        adhkarOverlay.addView(adhkarCounterView);
+
+        LayoutParams overlayLp = new LayoutParams(
+                LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        overlayLp.setMargins(dp(72), dp(64), dp(72), dp(64));
+        addView(adhkarOverlay, overlayLp);
     }
 
     public View getMenuButton() {
@@ -268,7 +363,135 @@ public final class MosqueBoardView extends FrameLayout {
     }
 
     public void setFooterText(String text) {
-        footerTextView.setText(text);
+        setTickerMessages(new String[]{text});
+    }
+
+    public void setTickerEnabled(boolean enabled) {
+        this.tickerEnabled = enabled;
+        footerContainer.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        if (enabled) {
+            footerContainer.post(this::restartTicker);
+        } else {
+            stopTicker();
+        }
+    }
+
+    public void setTickerMessages(String[] messages) {
+        if (messages == null || messages.length == 0) {
+            this.tickerItems = DEFAULT_TICKER_ITEMS;
+        } else {
+            this.tickerItems = messages;
+        }
+        tickerTextView.setText(buildTickerLine(this.tickerItems));
+        footerContainer.post(this::restartTicker);
+    }
+
+    public void setTickerSpeedMs(long durationMs) {
+        this.tickerDurationMs = Math.max(8_000L, durationMs);
+        footerContainer.post(this::restartTicker);
+    }
+
+    public void setAdhkarItems(String[][] items) {
+        if (items != null && items.length > 0) {
+            this.adhkarItems = items;
+            this.adhkarIndex = 0;
+            if (adhkarActive) showCurrentAdhkar();
+        }
+    }
+
+    /** Starts rotating post-prayer adhkar continuously until stopAdhkarMode() is called. */
+    public void startAdhkarMode() {
+        startAdhkarMode(0);
+    }
+
+    /**
+     * Shows the post-prayer adhkar overlay rotating every 15 seconds.
+     *
+     * @param durationMinutes auto-hide after this many minutes (0 = stay visible until stopped)
+     */
+    public void startAdhkarMode(int durationMinutes) {
+        if (adhkarItems.length == 0) return;
+        adhkarActive = true;
+        adhkarIndex = 0;
+        showCurrentAdhkar();
+        adhkarOverlay.setVisibility(View.VISIBLE);
+        adhkarOverlay.setAlpha(0f);
+        adhkarOverlay.animate().alpha(1f).setDuration(400).start();
+
+        handler.removeCallbacks(rotateAdhkarTask);
+        handler.removeCallbacks(stopAdhkarTask);
+        handler.postDelayed(rotateAdhkarTask, adhkarIntervalMs);
+        if (durationMinutes > 0) {
+            handler.postDelayed(stopAdhkarTask, durationMinutes * 60_000L);
+        }
+    }
+
+    public void stopAdhkarMode() {
+        adhkarActive = false;
+        handler.removeCallbacks(rotateAdhkarTask);
+        handler.removeCallbacks(stopAdhkarTask);
+        adhkarOverlay.animate().alpha(0f).setDuration(300)
+                .withEndAction(() -> {
+                    if (!adhkarActive) adhkarOverlay.setVisibility(View.GONE);
+                }).start();
+    }
+
+    public boolean isAdhkarMode() {
+        return adhkarActive;
+    }
+
+    private void showCurrentAdhkar() {
+        String[] entry = adhkarItems[adhkarIndex];
+        adhkarTitleView.setText(entry[0]);
+        adhkarBodyView.setText(entry[1]);
+        adhkarCounterView.setText((adhkarIndex + 1) + " / " + adhkarItems.length);
+    }
+
+    private void restartTicker() {
+        stopTicker();
+        if (!tickerEnabled || footerContainer.getWidth() == 0) return;
+
+        tickerTextView.measure(
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED),
+                MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+        float textWidth = tickerTextView.getMeasuredWidth();
+        float containerWidth = footerContainer.getWidth();
+        if (textWidth <= 0) return;
+
+        // Scroll Arabic text smoothly from right edge to past left edge
+        tickerAnimator = ObjectAnimator.ofFloat(
+                tickerTextView,
+                View.TRANSLATION_X,
+                containerWidth,
+                -textWidth);
+        tickerAnimator.setDuration(tickerDurationMs);
+        tickerAnimator.setInterpolator(new LinearInterpolator());
+        tickerAnimator.setRepeatCount(ValueAnimator.INFINITE);
+        tickerAnimator.setRepeatMode(ValueAnimator.RESTART);
+        tickerAnimator.start();
+    }
+
+    private void stopTicker() {
+        if (tickerAnimator != null) {
+            tickerAnimator.cancel();
+            tickerAnimator = null;
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        stopTicker();
+        handler.removeCallbacksAndMessages(null);
+        super.onDetachedFromWindow();
+    }
+
+    private String buildTickerLine(String[] items) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < items.length; i++) {
+            if (i > 0) sb.append("     ✦     ");
+            sb.append(items[i]);
+        }
+        return sb.toString();
     }
 
     private LinearLayout buildSidePrayerBox(Context context, String label) {
